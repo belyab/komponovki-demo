@@ -73,7 +73,7 @@
   box-shadow: 0 0 8px #00000024;
   background: #f8f8f8;
 }
-.broadcast-stage :is([data-shape="square"], [data-shape="circle"]) .camera-window {
+.broadcast-stage :is([data-shape="square"], [data-shape="circle"]) .camera-window:not(.screen-share-window) {
   background: transparent;
   box-shadow: none;
   overflow: visible;
@@ -152,7 +152,7 @@
 .broadcast-stage [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) {
   --camera-ratio: 1;
 }
-.broadcast-stage [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) .camera-window {
+.broadcast-stage [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) .camera-window:not(.screen-share-window) {
   aspect-ratio: 1;
   max-width: min(100%, 100cqh);
 }
@@ -486,7 +486,7 @@
   grid-template-columns: repeat(var(--camera-grid-columns), var(--cell-width));
   place-content: center;
 }
-.broadcast-half-grid [data-even] .camera-window {
+.broadcast-half-grid [data-even] .camera-window:not(.screen-share-window) {
   aspect-ratio: 1;
   max-width: none;
 }
@@ -572,7 +572,7 @@
   --stack-count: var(--overflow-slots, 4);
   --camera-width: min(calc(var(--camera-size) * 9 / 16), calc((100cqh - 4px * (var(--stack-count) - 1)) / var(--stack-count)));
 }
-.broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) .camera-window {
+.broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) .camera-window:not(.screen-share-window) {
   aspect-ratio: 1;
 }
 .broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) .camera-window .broadcast-name,
@@ -639,6 +639,33 @@
   border-radius: 50%;
 }
 .broadcast-camera-row .camera-compact .broadcast-name { display: none; }
+
+/* Screen sharing is a landscape video source, independent of the camera mask. */
+.broadcast-stage .composition-art .screen-share-window {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  align-self: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f8f8f8;
+  box-shadow: 0 0 8px #00000024;
+}
+.broadcast-stage .composition-art .screen-share-window .camera-picture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  transform: none;
+  border-radius: inherit;
+  box-shadow: none;
+}
+.broadcast-stage .composition-art[data-shape] .screen-share-window .broadcast-name {
+  left: 0;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+  border-radius: 0 22px 0 0;
+  box-shadow: none;
+}
 
 
 .camera-picture:has(.camera-sprite) { container-type: size; }
