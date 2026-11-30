@@ -667,6 +667,20 @@
   box-shadow: none;
 }
 
+/* A shared screen and one presenter use the same proportional split as 50/50. */
+.broadcast-stage [data-kind="camera"][data-count="2"]:has(.screen-share-window) .camera-windows {
+  --pair-height: min(100cqh, calc((100cqw - 4px) * 9 / 32));
+  grid-template-columns: repeat(2, calc(var(--pair-height) * 16 / 9));
+  align-items: center;
+}
+.broadcast-stage [data-kind="camera"][data-count="2"]:is([data-shape="square"], [data-shape="circle"]):has(.screen-share-window) .camera-windows {
+  --pair-height: min(100cqh, calc((100cqw - 4px) * 9 / 25));
+  grid-template-columns: calc(var(--pair-height) * 16 / 9) var(--pair-height);
+}
+.broadcast-stage [data-kind="camera"][data-count="2"]:has(.screen-share-window) .camera-window {
+  max-width: none;
+}
+
 
 .camera-picture:has(.camera-sprite) { container-type: size; }
 .camera-sprite {
