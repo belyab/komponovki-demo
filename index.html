@@ -162,49 +162,10 @@
           <span class="broadcast-icon" title="Звук">&#xe90e;</span>
           <span class="broadcast-icon" title="Доска рисования">&#xeabd;</span>
           <span class="broadcast-icon" id="broadcast-share" aria-label="Показывать презентацию">&#xe730;</span>
-          <button type="button" class="broadcast-icon" id="broadcast-settings-button" title="Настройки" aria-label="Настройки" aria-expanded="false" aria-controls="broadcast-settings">&#xe61b;</button>
+          <span class="broadcast-icon" title="Настройки" aria-label="Настройки">&#xe61b;</span>
           <span class="broadcast-quality" title="Качество трансляции">99%</span>
         </div>
       </aside>
-      <section class="broadcast-settings" id="broadcast-settings" role="dialog" aria-label="Настройки трансляции" hidden>
-        <div class="broadcast-settings-content">
-          <div id="broadcast-settings-preview"></div>
-          <section class="broadcast-settings-layouts" aria-labelledby="broadcast-settings-title">
-            <h2 id="broadcast-settings-title">Компоновка на сцене</h2>
-            <div id="broadcast-settings-layouts"></div>
-          </section>
-          <div class="broadcast-settings-reactions">
-            <section>
-              <h2>Реакции</h2>
-              <div class="broadcast-settings-emoji" aria-label="Реакции">
-                <span><img src="assets/reactions/laugh.png" alt="Смех" width="32" height="34"></span>
-                <span><img src="assets/reactions/party.png" alt="Праздник" width="32" height="34"></span>
-                <span><img src="assets/reactions/like.png" alt="Нравится" width="32" height="34"></span>
-                <span><img src="assets/reactions/fire.png" alt="Огонь" width="32" height="34"></span>
-                <span><img src="assets/reactions/love.png" alt="Восторг" width="32" height="34"></span>
-                <span class="reaction-inactive"><img src="assets/reactions/surprise.png" alt="Удивление" width="32" height="34"></span>
-                <span class="reaction-inactive"><img src="assets/reactions/sad.png" alt="Грусть" width="32" height="34"></span>
-                <span class="reaction-inactive"><img src="assets/reactions/dislike.png" alt="Не нравится" width="32" height="34"></span>
-              </div>
-            </section>
-            <section class="broadcast-settings-voice">
-              <h2>Запрос голоса</h2>
-              <span class="broadcast-settings-hand"><img src="assets/reactions/wave.png" alt="Запрос голоса" width="32" height="34"></span>
-            </section>
-          </div>
-        </div>
-        <nav class="broadcast-settings-tabs" aria-label="Разделы настроек">
-          <span>Видео и звук</span>
-          <span>Фон камеры</span>
-          <span>Запись</span>
-          <span class="broadcast-settings-tab-active" aria-current="page">Трансляция</span>
-          <span>Параметры</span>
-        </nav>
-        <div class="broadcast-settings-actions">
-          <button type="button" id="broadcast-settings-apply" aria-label="Применить настройки"><span class="kit-icon" aria-hidden="true">&#xe75e;</span></button>
-          <button type="button" id="broadcast-settings-close" aria-label="Закрыть настройки"><img src="assets/broadcast/settings-close.svg" alt="" width="28" height="28"></button>
-        </div>
-      </section>
     </section>
     <aside class="system" aria-label="Настройки прототипа">
       <div class="device"><img src="assets/78a2d.svg" alt=""></div>
@@ -222,13 +183,6 @@
         </div>
       </div>
       <form id="broadcast-controls" class="options" hidden>
-        <fieldset class="broadcast-option" id="broadcast-settings-variant-options" hidden>
-          <legend>Вариант настроек</legend>
-          <div class="option">
-            <label><input type="radio" name="settingsVariant" value="separate" checked>1 — отдельный редактор</label>
-            <label><input type="radio" name="settingsVariant" value="inline">2 — редактор в превью</label>
-          </div>
-        </fieldset>
         <fieldset class="broadcast-option">
           <legend>Компоновка</legend>
           <div class="option">
