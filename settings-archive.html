@@ -1,0 +1,2837 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архив — настройки трансляции</title>
+  <style>
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "cbuc-icons";
+  src: url(assets/cbuc-icons.ttf) format("truetype");
+  font-display: block;
+}
+.kit-icon { font: normal 16px/1 "cbuc-icons"; }
+:root{font:14px/1.4 Inter,Arial,sans-serif;color:#05121e;background:#ededee;--muted:#8991a9;--accent:#ff6b38;--surface:#f8f8f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:url(assets/26517.png) left top/234px 464.5px}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2562aa;outline-offset:2px}h1,h2,p{margin:0}h2{font-size:14px}[hidden]{display:none!important}
+.prototype{display:flex;align-items:start;gap:20px}.desktop{width:1024px;height:768px;position:relative;display:flex;justify-content:end;overflow:hidden;border-radius:8px;background:white url(assets/a19c0.png) center/cover no-repeat}.webinar{width:700px;height:100%;background:var(--surface);box-shadow:-6px 0 22px #0002;display:flex;flex-direction:column}
+.banner {
+  flex: 0 0 78px;
+  padding: 9px 12px 0 16px;
+  background: linear-gradient(transparent, #f5f2e1), url(assets/bf1e2.png) center / cover;
+}
+.banner h1 { margin-top: 12px; color: #000; font-size: 20px; font-weight: 600; line-height: 24px; letter-spacing: -.282px; }
+.banner h1::after { content: ""; display: block; width: 42px; height: 3px; margin: 2px 0 0 2px; border-radius: 4px; background: #cc3d00; }
+.actions { display: flex; justify-content: end; align-items: center; gap: 12px; height: 28px; }
+.actions button { display: flex; align-items: center; height: 26px; padding: 0 12px; border: 1px solid #f88f62; border-radius: 100px; background: #fff; color: #000; letter-spacing: -.1974px; }
+.actions #save { gap: 3px; padding-right: 0; border-color: #12a12c40; }
+.actions #save .kit-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #12a12c; color: #fff; }
+.actions button:hover { background: #f8f8f8; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 552px) minmax(135px, 1fr); min-height: 0; flex: 1; }
+.content { overflow: auto; scrollbar-width: thin; }
+.preview-panel, .layouts, .card-reactions { background: #fff; border-radius: 0 12px 12px 0; padding: 12px 16px; margin-bottom: 8px; }
+.card-reactions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; }
+.card-reaction-group { display: grid; gap: 12px; min-width: 0; }
+.card-reaction-group h2 { font-size: 15px; font-weight: 600; line-height: normal; letter-spacing: -.2115px; }
+.card-reaction-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.card-reactions button { display: grid; place-items: center; padding: 2px; border: 0; border-radius: 43px; background: transparent; }
+.card-reactions button[aria-pressed="false"] { opacity: .3; }
+.card-voice-request { justify-items: center; }
+.preview-panel { padding-top: 24px; padding-bottom: 11px; color: #000; }
+.preview-controls { position: relative; display: flex; align-items: center; gap: 16px; height: 24px; margin-bottom: 10px; letter-spacing: -.1974px; }
+.preview-controls > span { display: flex; align-items: center; gap: 6px; border-radius: 12px; white-space: nowrap; }
+.preview-controls .logo-control { min-width: 91px; }
+.preview-controls .kit-icon, .preview-controls i { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #d2d6da; border-radius: 50%; }
+.preview-controls .kit-icon { color: #656c87; font-size: 14px; }
+.preview-controls i { background: #e4e6ed; }
+.preview-controls .preview-background { padding-right: 8px; background: linear-gradient(90deg, #fff, #f8f8f8); }
+.preview-controls .preview-text { padding-right: 8px; background: linear-gradient(90deg, #fff, #d9d9d9); }
+.preview-controls .preview-text i { background: #000; }
+.preview-controls strong { position: relative; margin-left: auto; margin-right: 47px; font-weight: 600; }
+.preview-controls::after { content: ""; position: absolute; width: 35px; height: 15px; right: 13px; top: 20px; transform: rotate(52.85deg); background: url(assets/8e8f1.svg) center / contain no-repeat; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 153px; min-height: 332px; overflow: hidden; border-radius: 14px; background: #e4e6ed; }
+.video { min-width: 0; padding: 12px 8px 12px 16px; }
+.video-label { display: flex; align-items: center; justify-content: space-between; height: 34px; margin-bottom: 10px; font-size: 16px; letter-spacing: -.2256px; }
+.video-label span { width: 33px; height: 20px; border-radius: 32px; background: #dc2219; }
+.video-preview { display: grid; place-items: center; height: 264px; border-radius: 12.8px; background: #f8f8f8; box-shadow: 0 0 6.4px #00000024; }
+.avatar-preview { display: grid; place-items: center; width: 46.4px; height: 46.4px; border-radius: 50%; background: #e3faff; box-shadow: 0 0 6.4px #00000024; }
+.avatar-preview img { display: block; }
+.sections { display: grid; align-content: start; gap: 12px; list-style: none; margin: 0; padding: 16px 16px 12px 8px; background: #dcdee4; }
+.sections li { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: 100px; background: #fff; box-shadow: 0 0 6px #0000001a; font-size: 14px; letter-spacing: -.1974px; }
+.sections .kit-icon { color: #8991a9; }
+.layouts-heading { display: grid; gap: 4px; margin-bottom: 12px; }
+.layouts-heading h2 { color: #000; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.2115px; }
+.layouts-heading p { color: #999; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.1974px; }
+.layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.layout-card{position:relative;padding:4px;width:100%;aspect-ratio:254/143;background:white;border:1px solid #f1f1f1;border-radius:12px}.composition-tile .layout-card:hover,.layout-card:focus-visible{border-color:#c9cfd7}.layout-card[aria-pressed=true]:after{content:"\e75e";font-family:"cbuc-icons";position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#12a12c;color:white}
+.card-tabs { padding: 6px 5px 4px 4px; }
+.card-tabs ul { list-style: none; margin: 0; padding: 0; }
+.card-tabs li { position: relative; padding: 6px 8px 6px 16px; border-radius: 7px; }
+.card-tabs small { float: right; color: var(--muted); }
+.card-tabs li[aria-current] { background: #e9f2fc; font-weight: 600; }
+.card-tabs li[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #f75d2c;
+}
+.card-tabs li[data-card-tab] { cursor: pointer; }
+.card-tabs li[data-card-tab] button { display: block; width: 100%; border: 0; padding: 0; background: transparent; text-align: left; font: inherit; }
+.card-tabs li[data-card-tab]:not([aria-current]):hover { background: #3333330d; }
+.webinar-plan, .plan-layout-menu, .plan-material-panel { font: 400 14px/1.4 Inter, Arial, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.webinar-plan { padding: 16px 8px 12px 16px; color: #000; }
+.plan-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; background: var(--surface); }
+.plan-add { display: grid; place-items: center; width: 36px; height: 24px; border-radius: 100px; background: #3333330d; color: #333; flex: none; }
+button.plan-add { border: 0; padding: 0; }
+button.plan-add:hover { background: #3333331a; }
+.plan-view-switch { display: flex; align-items: center; gap: 2px; height: 24px; padding: 1px; border-radius: 100px; background: #3333330d; white-space: nowrap; color: #656c87; }
+.plan-view-switch > span { display: flex; align-items: center; height: 22px; justify-content: center; padding: 0 12px; border-radius: 100px; font: 400 14px/normal Inter, Arial, sans-serif; }
+.plan-view-switch .plan-view-active { background: #fff; color: #000; box-shadow: 0 0 3px #0000001a; }
+.plan-list { display: grid; gap: 6px; }
+.plan-card { min-width: 0; padding: 12px 16px; border-radius: 12px; background: #eff0f4; }
+.plan-card-header { display: flex; align-items: baseline; gap: 12px; min-height: 26px; margin-bottom: 6px; }
+.plan-number { width: 10px; flex: none; text-align: center; color: #656c87; font-size: 18px; font-weight: 400; line-height: 1.4; letter-spacing: -.2538px; }
+.plan-card-header h3 { flex: 1; min-width: 0; margin: 0; color: #000; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.2538px; }
+.plan-card-actions { display: flex; align-items: center; gap: 12px; height: 24px; opacity: 0; color: #c2140a; }
+.plan-card-actions img { display: block; }
+.plan-card:hover .plan-card-actions { opacity: 1; }
+.plan-card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); gap: 12px; }
+.plan-card-main { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.plan-card-description { padding: 4px 0 0 22px; font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: -.2115px; }
+.plan-card-description { container-type: inline-size; }
+@container (max-width: 430px) { .plan-wide-break { display: none; } }
+.plan-presentation-text { margin-top: 8px; }
+.plan-presentation-text strong { font-weight: 700; }
+.plan-card-footer { display: grid; gap: 12px; padding-left: 10px; }
+.plan-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.plan-chip { display: inline-flex; gap: 4px; align-items: center; height: 24px; padding: 0 12px; border-radius: 100px; background: #fff; color: #000; line-height: normal; letter-spacing: -.1974px; white-space: nowrap; box-shadow: 0 0 3px #0000001a; }
+.plan-chip img { display: block; flex: none; }
+.plan-chip .kit-icon { color: #333; font-size: 14px; }
+.plan-chip-ad .kit-icon { font-size: 16px; }
+.plan-attachment { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding-left: 12px; color: #313e78; font-size: 14px; line-height: 1.4; letter-spacing: -.1974px; }
+.plan-pdf { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: #ba3234; color: #fff; }
+.plan-pdf .kit-icon { font-size: 12px; }
+.plan-separator, .plan-page-icon { display: flex; align-items: center; color: #8991a9; }
+.plan-page-icon { color: #656c87; }
+.plan-separator .kit-icon, .plan-page-icon .kit-icon { font-size: 14px; }
+.plan-attachment-link, .plan-attachment-remove { border: 0; padding: 0; background: transparent; color: inherit; text-align: left; }
+.plan-attachment-link { letter-spacing: inherit; }
+.plan-attachment-link:hover { text-decoration: underline; }
+.plan-attachment-remove { display: grid; place-items: center; visibility: hidden; }
+.plan-card:hover .plan-attachment-remove, .plan-attachment-remove:focus-visible { visibility: visible; }
+.plan-layout { display: flex; flex-direction: column; gap: 10px; align-items: start; min-width: 0; }
+.plan-layout-preview.layout-card { position: relative; display: block; flex: none; width: min(232px, 100%); height: auto; aspect-ratio: 232 / 130; padding: 4px; border: 0; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 4px #0000000f; cursor: pointer; }
+.plan-preview-key { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; opacity: 0; pointer-events: none; }
+.plan-preview-key:focus-visible { opacity: 1; outline-offset: -2px; }
+.plan-material-add { position: absolute; display: grid; place-items: center; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #dbdbdb; color: #333; opacity: 0; }
+.plan-material-add span { font: 400 24px/1 "cbuc-icons24"; }
+.plan-layout-preview .material-window:hover .plan-material-add, .plan-material-add:focus-visible { opacity: 1; }
+.plan-material-add:hover { background: #ccc; }
+.plan-tile { position: relative; display: block; flex: 1; min-width: 0; overflow: hidden; border-radius: 7.846px; background: #f6f6f6; }
+.plan-tile img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
+.plan-image-cover { object-fit: cover; }
+.plan-image-contain { object-fit: contain; }
+.plan-layout-presentation { gap: 2px; align-items: start; }
+.plan-material-tile { flex: 1; height: 122px; }
+.plan-small-camera { flex: 0 0 53px; aspect-ratio: 16 / 9; border-radius: 6px; }
+.plan-layout-group { display: flex; flex-wrap: wrap; justify-content: center; align-content: start; gap: 4px; }
+.plan-group-tile { flex: 0 0 110px; height: 59px; }
+.plan-presenters { display: flex; align-items: start; gap: 6px; padding-top: 3px; color: #8991a9; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.1974px; min-height: 24px; }
+.plan-presenters > span:first-child { white-space: nowrap; color: #8494a1; letter-spacing: -.056px; }
+.plan-card-empty .plan-card-header h3 { color: #aab2c3; font-weight: 400; }
+.plan-card-empty .plan-card-description { color: #aab2c3; }
+.plan-card-empty .plan-card-description p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-card-empty .plan-card-body { grid-template-columns: minmax(0, 1fr) minmax(0, 48%); }
+.plan-card-empty .plan-layout-preview.layout-card { width: min(240px, 100%); }
+.plan-card-empty .plan-chips { flex-direction: column; align-items: flex-start; }
+.plan-layout-menu { position: absolute; z-index: 8; width: min(500px, calc(100% - 12px)); max-height: calc(100% - 12px); overflow: auto; border-radius: 8px; background: #fff; box-shadow: 0 0 46px #0000001f, 0 0 15px #0000001f; color: #000; }
+.plan-menu-heading { display: flex; justify-content: space-between; align-items: start; gap: 8px; padding: 12px 8px 0 12px; }
+.plan-menu-heading h2 { font: 600 18px/normal Inter, sans-serif; }
+.plan-menu-heading p { margin-top: 2px; color: #8991a9; font-size: 14px; line-height: 1.4; letter-spacing: -.1974px; }
+.plan-menu-heading button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; flex: none; border-radius: 50%; }
+.plan-menu-heading button:hover { background: #3333330d; }
+.plan-menu-tiles { padding: 12px; }
+.plan-menu-tiles .composition-group h3 { margin: 0 0 6px; font: 400 14px/normal Inter,sans-serif; color: #999; letter-spacing: -.1974px; }
+.plan-menu-tiles .composition-tile .layout-card { box-shadow: 0 0 4px #0000000f; }
+.plan-menu-tiles .composition-edit:focus-visible { opacity: 1; pointer-events: auto; }
+.plan-material-panel { position: absolute; z-index: 9; top: 0; right: 0; height: 100%; width: min(777px, 100%); display: flex; background: #fff; box-shadow: -6px 0 22px #0000001c, -2px 0 8px #00000005; color: #000; }
+.plan-material-main { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 2px solid #eaeaea; }
+.plan-material-header { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 12px; height: 46px; padding: 0 14px 0 12px; background: #f8f8f8; border-bottom: 1px solid #eaeaea; }
+.plan-material-header h2 { font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.282px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-material-toolbar { flex: 0 0 52px; border: 0; }
+.plan-help-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #eeebff!important; border: 1px solid #d4ccff; }
+.plan-material-gallery { flex: 1; min-height: 0; overflow: auto; padding: 12px; }
+.plan-material-gallery-heading { display: flex; align-items: baseline; gap: 8px; }
+.plan-material-gallery-heading h3 { margin: 0; font: 600 18px/1.4 Inter, sans-serif; letter-spacing: -.2538px; white-space: nowrap; }
+.plan-material-gallery-heading small { color: #999; font: 400 12px/normal Inter, Arial, sans-serif; }
+.plan-material-files { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.plan-material-file { position: relative; display: flex; flex-direction: column; justify-content: end; min-width: 0; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 6px; background: white; box-shadow: 0 0 8px #0000000f; overflow: hidden; text-align: left; }
+.plan-material-file > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.plan-material-file:hover { box-shadow: 0 0 8px #00000024; }
+.plan-file-title { position: relative; display: block; width: 100%; padding: 6px 12px 12px; background: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 14px/1.4 Inter,sans-serif; letter-spacing: -.1974px; }
+.plan-file-type { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; background: #fff; color: #656c87; border-radius: 50%; }
+.plan-material-confirm { flex: none; display: grid; place-items: center; height: 24px; padding: 0 12px; color: #000; background: #fff; border: 1px solid #f88f62; border-radius: 100px; font: 400 14px/normal Inter, Arial, sans-serif; letter-spacing: -.1974px; }
+.plan-material-confirm:hover { background: #fff4ed; }
+.plan-document { display: grid; grid-template-columns: minmax(0, 1fr) 192px; gap: 6px; flex: 1; min-height: 0; padding: 12px; }
+.plan-document-preview { display: grid; align-items: center; min-width: 0; overflow: hidden; background: #eff0f4; border: 1px solid #eaeaea; border-radius: 8px; }
+.plan-document-page { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.plan-document-page img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.plan-document-page > span { position: absolute; bottom: 0; left: 0; right: 0; padding: 7px 12px; background: #0006; color: #fff; font: 400 14px/normal Inter, Arial, sans-serif; }
+.plan-slide-list { display: flex; flex-direction: column; align-items: stretch; gap: 12px; overflow-y: auto; min-height: 0; padding: 7px; border: 1px solid #eaeaea; border-radius: 8px; }
+.plan-slide { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 1px solid #eaeaea; border-radius: 8px; background: #f3f5f7; }
+.plan-slide[aria-pressed="true"] { border: 2px solid #f88f62; }
+.plan-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.plan-slide > span { position: absolute; top: 4px; left: 4px; min-width: 16px; padding: 0 2px; background: #eaeaea; border-radius: 4px; font: 400 14px/normal Inter, Arial, sans-serif; letter-spacing: -.1974px; color: #000; }
+.plan-slide[aria-pressed="true"] > span { color: #fff; background: #f47942; }
+.plan-material-toolbar .toolbar-date { letter-spacing: -.1974px; }
+.plan-material-toolbar .toolbar-date small { font-size: 11px; line-height: 11px; letter-spacing: -.1551px; }
+@media (max-width: 760px) {
+  .plan-card-body { grid-template-columns: minmax(0, 1fr); }
+  .plan-layout { margin-left: 22px; }
+}
+@media (max-width: 550px) {
+  .webinar-plan { padding-inline: 10px; }
+  .plan-card { padding-inline: 10px; }
+  .plan-card-actions { gap: 4px; }
+  .plan-material-toolbar { display: flex; }
+  .plan-document { grid-template-columns: minmax(0,1fr) minmax(90px, 30%); }
+  .plan-material-gallery-heading { flex-wrap: wrap; }
+}
+@font-face { font-family: "cbuc-icons24"; src: url(assets/cbuc-icons24.ttf) format("truetype"); font-display: block; }
+.toolbar { flex: 0 0 54px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 10px; border-left: 2px solid #eaeaea; background: #f8f8f8; }
+.toolbar button, .toolbar-icon, .toolbar-date { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; }
+.toolbar button, .toolbar-end > span { background: #3333330d; }
+.toolbar-icon { font: normal 24px/1 "cbuc-icons24"; color: #656c87; }
+.toolbar-end { display: grid; gap: 16px; margin-top: auto; }
+.toolbar-end .toolbar-icon { font: normal 16px/1 "cbuc-icons"; color: #333; }
+.toolbar-date { align-content: center; gap: 0; color: #000; font-size: 14px; line-height: 14px; }
+.toolbar-date small { font-size: 10px; line-height: 10px; }
+.toolbar-end #help { border: 1px solid #d4ccff; background: #eeebff; }
+.system{width:300px;height:768px;border-radius:8px;background:white;padding:6px;position:relative;display:flex;flex-direction:column}.device{width:40px;height:20px;border-radius:10px;background:#05121e;display:grid;place-items:center}.device-label{font-size:12px;color:var(--muted);margin:7px 6px 9px}.options,footer{background:#f2f2f2;border-radius:8px;padding:6px;display:grid;gap:4px}.option,footer div{background:white;border-radius:8px;padding:6px}.option label{display:flex;align-items:center;min-height:24px;cursor:pointer}.option label:has(input:not(:checked)){color:var(--muted)}.option input{accent-color:var(--accent);margin:0 5px 0 2px}footer{margin-top:auto}footer div{font-size:12px}.status,footer span{color:var(--muted)}footer .status{background:transparent}.credit{min-height:72px}.credit span{display:inline-block;margin-right:12px}
+dialog{border:0;border-radius:14px;padding:20px;box-shadow:0 12px 56px #0003;min-width:min(370px,90vw)}dialog::backdrop{background:#05121e33}.dialog-close{border:0;border-radius:50%;float:right;background:#eee;width:28px;height:28px}#dialog-content{margin-top:12px}#notice{position:fixed;bottom:20px;right:20px;background:#05121e;color:white;border-radius:8px;padding:8px 12px}#notice:empty{display:none}
+.preview-size { display: grid; gap: 4px; }
+.preview-size select { min-width: 0; width: 100%; padding: 4px 6px; color: #05121e; font: inherit; border: 1px solid #d2d6da; border-radius: 6px; background: white; }
+.prototype[data-window-size="wide"] {
+  --wide-width: min(1280px, calc(100vw - 320px));
+  --wide-height: calc(var(--wide-width) * 9 / 16);
+}
+.prototype[data-window-size="wide"] .desktop { width: var(--wide-width); height: var(--wide-height); min-height: 0; }
+.prototype[data-window-size="wide"] .system { height: var(--wide-height); }
+@media (max-width: 980px) {
+  .prototype[data-window-size="wide"] { --wide-width: 100%; --wide-height: 56.25vw; }
+  .prototype[data-window-size="wide"] .system { height: auto; }
+}
+.prototype[data-window-size="narrow"] {
+  --narrow-width: min(1260px, calc(100vw - 320px));
+  --narrow-height: calc(var(--narrow-width) * 3 / 7);
+}
+.prototype[data-window-size="narrow"] .broadcast { width: var(--narrow-width); height: var(--narrow-height); min-height: 0; }
+.prototype[data-window-size="narrow"] .system { height: var(--narrow-height); }
+@media (max-width: 980px) {
+  .prototype[data-window-size="narrow"] { --narrow-width: min(1260px, 100vw); }
+  .prototype[data-window-size="narrow"] .system { height: auto; }
+}
+@media(max-width:1343px){.desktop{width:calc(100vw - 320px)}.webinar{width:min(700px,calc(100% - 54px))}.system{flex:none}}
+@media(max-width:980px){.prototype{flex-direction:column;gap:12px}.desktop{width:100%;height: min(768px,90dvh);min-height:470px}.system{width:100%;height:auto;min-height:250px}footer .credit{min-height:0}}
+@media (max-width: 550px) {
+  .webinar { width: 100%; }
+  .toolbar { display: none; }
+  .workspace { display: flex; flex-direction: column-reverse; justify-content: start; }
+  .card-tabs { flex: none; overflow-x: auto; }
+  .card-tabs ul { display: flex; width: max-content; }
+  .card-tabs li { white-space: nowrap; }
+  .card-tabs small { float: none; margin-left: 4px; }
+  .stage { grid-template-columns: minmax(0, 1fr) 116px; min-height: 240px; }
+  .video { padding-left: 8px; }
+  .video-preview { height: 180px; }
+  .preview-controls { gap: 6px; }
+  .preview-controls .logo-control { min-width: 0; }
+  .preview-controls strong { margin-right: 0; }
+  .preview-controls::after { display: none; }
+  .sections { padding-right: 6px; }
+  .sections li { padding: 0 6px; font-size: 12px; }
+  .banner h1 { font-size: 18px; }
+}
+.option input:checked { appearance: none; width: 12px; height: 12px; background: url(assets/f0422.svg) center / contain no-repeat; }
+.option input:not(:checked) { width: 12px; height: 12px; }
+.apply { border: 0; border-radius: 30px; padding: 6px 14px; background: #05121e; color: white; }
+
+/* Компоновки */
+.layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#layouts .start-layout-group {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#layouts .start-layout-group[data-start-group="material"] { width: calc((100% - 12px) / 2); }
+#layouts .start-layout-group[data-start-group="material"] .composition-grid { grid-template-columns: minmax(0, 1fr); }
+#layouts .layout-card[aria-pressed="true"]::after { content: none; }
+#layouts .start-layout-heading {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 24px;
+  margin: 0 0 6px;
+  color: #999999;
+  font: 400 14px/1.4 Inter, sans-serif;
+  letter-spacing: -.1974px;
+  cursor: pointer;
+}
+#layouts .start-layout-heading input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border: 1px solid #999;
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+}
+#layouts .start-layout-heading input:checked {
+  border: 0;
+  background: url(assets/f0422.svg) center / auto no-repeat;
+}
+.composition-group + .composition-group { margin-top: 16px; }
+.layouts .composition-group h3 { margin: 0 0 6px; color: #999; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -0.1974px; }
+#layout-options h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.composition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.composition-tile { position: relative; min-width: 0; container-type: inline-size; }
+.composition-tile .layout-card {
+  --tile-inset: 8px;
+  height: calc((100cqw - 2 * var(--tile-inset)) * 9 / 16 + 2 * var(--tile-inset));
+  padding: calc(var(--tile-inset) - 1px);
+}
+#layouts .composition-tile .layout-card {
+  --tile-inset: 4px;
+  padding: var(--tile-inset);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 6px #0000000f;
+}
+#layouts .composition-tile .layout-card:hover {
+  box-shadow: 0 0 8px #0000001a;
+}
+.layout-card { display: block; }
+.composition-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e0e2e8;
+  border-radius: 8px;
+  background: #f3f3f7;
+  color: #626e8d;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (any-hover: hover) {
+  .composition-tile:hover .composition-edit { opacity: 1; pointer-events: auto; }
+}
+.composition-art {
+  --camera-inset: 4px;
+  --camera-size: var(--camera-request);
+  --camera-width: var(--camera-size);
+  --material-offset: calc(var(--camera-width) + var(--camera-inset));
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  container-type: size;
+}
+.material-window, .camera-window {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 7px;
+  background: #f6f6f6;
+  color: #aaa;
+}
+.material-slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.material-window {
+  --demo-panel-width: min(100cqw, calc(100cqh * 16 / 9));
+  position: relative;
+  width: var(--demo-panel-width);
+  height: calc(var(--demo-panel-width) * 9 / 16);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 7px;
+}
+.material-window, .camera-window { overflow: hidden; }
+.material-window img, .camera-window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.material-window img { object-fit: contain; }
+.camera-windows {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  width: var(--camera-width);
+  justify-items: center;
+}
+.camera-window { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.camera-picture { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.camera-window .camera-picture img { position: absolute; inset: 0; }
+:is([data-shape="square"], [data-shape="circle"]) .camera-window { background: transparent; }
+:is([data-shape="square"], [data-shape="circle"]) .camera-picture {
+  inset: 0 auto auto 50%;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 0;
+}
+[data-shape="circle"] .camera-picture { border-radius: 50%; }
+[data-kind="camera"] .camera-windows {
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-kind="camera"][data-count="4"] .camera-windows {
+  --camera-cell: min(calc((100cqw - 4px) / 2), calc((100cqh - 4px) * 8 / 9));
+  grid-template-columns: repeat(2, var(--camera-cell));
+}
+[data-kind="camera"] .camera-window { max-width: min(100%, calc(100cqh * 16 / 9)); }
+[data-kind="camera"][data-count="4"] .camera-window { max-width: none; }
+[data-corner$="l"] .camera-windows { left: 0; }
+[data-corner$="r"] .camera-windows { right: 0; }
+[data-corner^="t"] .camera-windows { top: 0; }
+[data-corner^="b"] .camera-windows { bottom: 0; }
+[data-kind="side"][data-corner$="r"] .material-slot { right: var(--material-offset); justify-items: end; }
+[data-kind="side"][data-corner$="l"] .material-slot { left: var(--material-offset); justify-items: start; }
+
+[data-even] {
+  --camera-width: min(calc((100cqw - 4px) / 2), calc(100cqh * 16 / 9));
+  --demo-width: var(--camera-width);
+  --common-height: min(100cqh, calc(var(--demo-width) * 9 / 16));
+}
+[data-even][data-count="1"]:is([data-shape="square"], [data-shape="circle"]) {
+  --common-height: min(100cqh, calc((100cqw - 4px) * 9 / 25));
+  --camera-width: var(--common-height);
+  --demo-width: calc(var(--common-height) * 16 / 9);
+}
+[data-even][data-count="1"]:is([data-shape="square"], [data-shape="circle"]) .camera-window {
+  aspect-ratio: 1;
+}
+.composition-panels { position: absolute; inset: 0; }
+[data-even] .composition-panels {
+  display: grid;
+  grid-template-columns: var(--demo-width) var(--camera-width);
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+[data-even][data-corner$="l"] .composition-panels { grid-template-columns: var(--camera-width) var(--demo-width); }
+[data-even][data-count="4"] {
+  --camera-width: min(calc((100cqw - 4px) / 2), calc(100cqh * 16 / 9));
+  --demo-width: var(--camera-width);
+  --common-height: min(100cqh, calc(var(--demo-width) * 9 / 16));
+  --stack-width: min(var(--camera-size), var(--camera-width), calc((100cqh - 12px) * 16 / 36));
+}
+[data-even] .material-slot,
+[data-even] .camera-windows {
+  position: relative;
+  inset: auto;
+  grid-row: 1;
+  height: var(--common-height);
+  width: 100%;
+}
+[data-even] .material-slot { grid-column: 1; }
+[data-even] .camera-windows { grid-column: 2; align-content: center; }
+[data-even][data-corner$="l"] .material-slot { grid-column: 2; }
+[data-even][data-corner$="l"] .camera-windows { grid-column: 1; }
+
+[data-count="4"]:not([data-kind="camera"]) .camera-window {
+  max-width: calc((100cqh - 20px) * 16 / 36);
+}
+[data-kind="overlay"] .camera-windows { margin: var(--camera-inset); }
+:is(#layout-stage, .layout-card) [data-kind="overlay"] .camera-window { overflow: visible; }
+[data-kind="overlay"] .camera-picture { box-shadow: 0 0 6px #0002; }
+[data-kind="overlay"][data-count="4"] .camera-windows { max-width: calc((100cqh - 20px) * 16 / 36); }
+
+[data-even].composition-art .material-slot { inset: auto; }
+[data-even][data-count="4"] .camera-windows {
+  width: var(--stack-width);
+  height: auto;
+  justify-self: center;
+}
+[data-even][data-count="4"].composition-art .camera-window { max-width: none; }
+
+#layout-editor {
+  position: fixed;
+  inset: var(--editor-y) auto auto var(--editor-x);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(632px, var(--editor-width));
+  max-width: var(--editor-width);
+  min-width: 0;
+  max-height: var(--editor-height);
+  padding: 0 10px 8px;
+  border-radius: 8px;
+  background: #eceaf5;
+  color: #000;
+  box-shadow: 0 0 46px #0000001f, 0 0 15px #0000001f;
+}
+#layout-editor::backdrop { background: transparent; }
+#layout-editor:has(#layout-options[data-menu="templates"]:not([hidden])) { overflow: visible; }
+.desktop:has(#layout-editor[open])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #05121e66;
+  z-index: 1;
+}
+.layout-editor-bar { display: flex; gap: 6px; align-items: center; min-height: 44px; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.editor-spacer { flex: 1; }
+.layout-editor-bar button, #layout-options button:not(.layout-card) {
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  padding: 0;
+}
+.layout-editor-bar button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: #656c87;
+  font: normal 20px/1 "cbuc-icons";
+}
+.layout-editor-bar :is([data-command="undo"], [data-command="redo"], [data-command="reset"]) {
+  --glyph-surface: #eceaf5;
+  font-synthesis: none;
+  -webkit-text-stroke: .35px var(--glyph-surface);
+}
+.layout-editor-bar :is([data-command="undo"], [data-command="redo"], [data-command="reset"]):hover:not(:disabled) {
+  --glyph-surface: #dddae3;
+}
+.editor-template-controls { display: flex; align-items: center; gap: 6px; flex: none; }
+.editor-template-arrows { display: flex; align-items: center; gap: 2px; }
+.layout-editor-bar [data-command="templates"] {
+  width: auto;
+  height: 32px;
+  padding-top: 2px;
+  color: #000;
+  font: 400 16px/normal Inter, Arial, sans-serif;
+  letter-spacing: -0.2256px;
+  font-optical-sizing: auto;
+}
+.layout-editor-bar :is([data-command="previous"], [data-command="next"]) {
+  width: 24px;
+  height: 24px;
+  padding-bottom: 2px;
+  background: transparent;
+  color: #333;
+  font: normal 24px/1 "cbuc-icons24";
+  --arrow-surface: #eceaf5;
+  -webkit-text-stroke: .25px var(--arrow-surface);
+}
+.layout-editor-bar :is([data-command="previous"], [data-command="next"]):hover:not(:disabled) { --arrow-surface: #dddae3; }
+.layout-editor-bar [data-command="next"] span { transform: scaleX(-1); }
+.layout-editor-bar button:hover:not(:disabled), #layout-options[data-menu="shape"] button:hover { background: #33333314; }
+.layout-editor-bar [data-command="templates"]:hover:not(:disabled) {
+  background: transparent;
+  color: #575757;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+.layout-editor-bar button:disabled { cursor: default; }
+.layout-editor-bar [data-command="reset"]:disabled { color: #ccc; }
+.layout-editor-bar [data-command="templates"]:disabled { color: #000; }
+.layout-editor-bar [data-command="apply"] {
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  padding-bottom: 1px;
+  --glyph-surface: #12a12c;
+  background: var(--glyph-surface);
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 0 3px #0000001a;
+}
+.layout-editor-bar [data-command="apply"]:hover:not(:disabled) { --glyph-surface: #128c29; background: var(--glyph-surface); }
+.layout-editor-bar [data-command="apply"]:active:not(:disabled) { --glyph-surface: #127d26; background: var(--glyph-surface); }
+.layout-editor-bar [data-command="close"] { width: 32px; height: 32px; margin-left: 6px; }
+#layout-stage {
+  aspect-ratio: 612 / 341;
+  padding: 4px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 4px #0000000f;
+}
+.layout-card .composition-art { --camera-size: max(var(--camera-request), calc(144 / 604 * 100cqw)); }
+.layout-card [data-count="4"]:not([data-kind="camera"]) { --camera-size: max(var(--camera-request), 20cqw); }
+:is(.layout-card, #layout-stage) [data-even][data-count="4"] {
+  --half-width: min(calc((100cqw - 4px) / 2), calc(100cqh * 16 / 9));
+  --stack-width: min(calc(var(--camera-size) * var(--camera-shape-factor, 1)), var(--half-width), calc((100cqh - 12px) * var(--camera-height-ratio, 16 / 9) / 4));
+  --camera-width: var(--stack-width);
+  --demo-width: min(calc(100cqw - var(--camera-width) - 4px), calc(100cqh * 16 / 9));
+}
+#layout-stage .composition-art { --camera-size: max(var(--camera-request), min(144px, 50cqw)); }
+#layout-stage [data-count="4"]:not([data-kind="camera"]) { --camera-size: max(var(--camera-request), min(144px, 20cqw)); }
+:is(#layout-stage, .layout-card) [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) .camera-window {
+  aspect-ratio: 1;
+  max-width: min(100%, 100cqh);
+}
+:is(#layout-stage, .layout-card) [data-kind="camera"][data-count="4"]:is([data-shape="square"], [data-shape="circle"]) .camera-windows {
+  --camera-cell: calc((min(100cqw, 100cqh) - 4px) / 2);
+}
+:is(.layout-card, #layout-stage) :is([data-shape="square"], [data-shape="circle"]):not([data-kind="camera"]):not([data-even][data-count="1"]) {
+  --camera-shape-factor: 9 / 16;
+  --camera-height-ratio: 1;
+}
+:is(.layout-card, #layout-stage) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) {
+  --camera-width: calc(var(--camera-size) * var(--camera-shape-factor));
+}
+:is(.layout-card, #layout-stage) :is([data-shape="square"], [data-shape="circle"]):not([data-kind="camera"]):not([data-even][data-count="1"]) .camera-window {
+  aspect-ratio: 1;
+}
+#layout-stage [data-kind="side"]:not([data-even]) {
+  --material-offset: calc(var(--camera-width) + 5px);
+}
+#layout-stage [data-kind="side"]:not([data-even])[data-corner$="r"] .camera-windows { right: 1px; }
+#layout-stage [data-kind="side"]:not([data-even])[data-corner$="l"] .camera-windows { left: 1px; }
+#layout-stage [data-kind="side"]:not([data-even])[data-corner^="t"] .camera-windows { top: 1px; }
+#layout-stage [data-kind="side"]:not([data-even])[data-corner^="b"] .camera-windows { bottom: 1px; }
+#layout-stage [data-kind="side"]:not([data-even])[data-count="4"] {
+  --camera-width: min(calc(var(--camera-size) * var(--camera-shape-factor, 1)), calc((100cqh - 13px) * var(--camera-height-ratio, 16 / 9) / 4));
+}
+#layout-stage [data-kind="side"]:not([data-even])[data-count="4"] .camera-window { max-width: none; }
+:is(.layout-card, #layout-stage) [data-kind="overlay"][data-count="4"]:is([data-shape="square"], [data-shape="circle"]) .camera-windows {
+  max-width: calc((100cqh - 20px) / 4);
+}
+.layout-card [data-kind="side"][data-count="4"]:not([data-even]) {
+  --camera-width: min(calc(var(--camera-size) * var(--camera-shape-factor, 1)), calc((100cqh - 12px) * var(--camera-height-ratio, 16 / 9) / 4));
+}
+.layout-card [data-kind="side"][data-count="4"] .camera-window { max-width: none; }
+#layout-stage [data-dragging] .camera-windows {
+  position: absolute;
+  inset: var(--drag-top) auto auto var(--drag-left);
+  grid-column: auto;
+  grid-row: auto;
+  width: var(--camera-width);
+  transform: none;
+  margin: 0;
+}
+#layout-stage [data-even][data-count="4"][data-dragging] .camera-windows { width: var(--stack-width); }
+#layout-stage .camera-window { position: relative; }
+#layout-stage .panel-art-base { position: absolute; inset: 0; }
+#layout-stage .material-window .panel-art-base { object-fit: contain; }
+#layout-stage button[data-camera] { touch-action: none; }
+#layout-stage :not([data-kind="camera"]) .camera-window { cursor: grab; }
+#layout-stage [data-dragging] .camera-window { cursor: grabbing; }
+#layout-stage .camera-window:is(:hover, :focus-visible, .camera-selected) {
+  outline: none;
+}
+#layout-stage .camera-window:is(:hover, :focus-visible, .camera-selected)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1.5px solid #7b62f8;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#layout-stage .camera-window.camera-selected::after { border-width: 2px; }
+.camera-resize {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  touch-action: none;
+}
+[data-resize="left"] { left: 0; top: 50%; transform: translate(-50%, -50%); cursor: ew-resize; }
+[data-resize="right"] { right: 0; top: 50%; transform: translate(50%, -50%); cursor: ew-resize; }
+[data-resize="top"] { left: 50%; top: 0; transform: translate(-50%, -50%); cursor: ns-resize; }
+[data-resize="bottom"] { left: 50%; bottom: 0; transform: translate(-50%, 50%); cursor: ns-resize; }
+[data-resize="right"]:is([data-corner$="r"] *) { transform: translate(0, -50%); }
+[data-resize="left"]:is([data-corner$="l"] *) { transform: translate(0, -50%); }
+[data-resize="top"]:is([data-corner^="t"] *) { transform: translate(-50%, 0); }
+[data-resize="bottom"]:is([data-corner^="b"] *) { transform: translate(-50%, 0); }
+.camera-windows:has(.camera-selected) .camera-resize,
+.camera-resize:is(:hover, :focus-visible) { opacity: 1; }
+.camera-resize::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid #7b62f8;
+  border-radius: 50%;
+  background: #fff;
+}
+#layout-options { position: absolute; z-index: 2; border-radius: 8px; box-shadow: 0 0 15px #0000001f; }
+#layout-options[data-menu="templates"] {
+  top: 0;
+  left: 0;
+  width: min(369px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 10px 12px 12px;
+  background: #fff;
+  box-shadow: 0 8px 22px #00000024;
+}
+#layout-options[data-menu="templates"] .composition-grid { gap: 10px; }
+#layout-options[data-menu="templates"] .layout-card {
+  aspect-ratio: 166 / 112;
+  border: 0;
+  padding: 4px;
+  box-shadow: 0 0 8px #0000000d;
+}
+.template-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+#layout-options .template-heading h3 { margin: 0; color: #000; font-size: 18px; line-height: 24px; }
+.template-heading button { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -4px; }
+.shape-toolbar { display: flex; border-radius: 6px; overflow: hidden; background: #f6f4ff; box-shadow: 0 0 0 1px #e2d9ff; }
+#layout-options .shape-toolbar button { display: grid; place-items: center; width: 36px; height: 32px; border-radius: 0; }
+#layout-options .shape-toolbar button[aria-pressed="true"] { background: #e2d9ff; color: #5c40df; }
+.shape-sample { display: block; width: 18px; height: 14px; border: 1px solid currentColor; border-radius: 2px; }
+[data-shape-choice="circle"] .shape-sample { width: 16px; height: 16px; border-radius: 50%; }
+[data-shape-choice="square"] .shape-sample { width: 9px; height: 9px; border-radius: 0; }
+@media (max-width: 420px) {
+  .layout-editor-bar { gap: 0; }
+  .layout-editor-bar [data-command="close"] { margin-left: 0; }
+}
+
+  </style>
+  <style>
+.broadcast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  background: #e6e8ee;
+  border-radius: 0;
+  color: #000;
+}
+
+.broadcast-main {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  position: relative;
+  min-width: 0;
+}
+
+.broadcast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 0;
+}
+
+.broadcast-header h1 {
+  color: #000;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.2538px;
+}
+
+.broadcast-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.broadcast-timer, .broadcast-actions > :is(#broadcast-pause, #broadcast-end) {
+  border-radius: 100px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.broadcast-timer { min-width: 68px; padding: 0 9px; background: #dc2219; color: #fff; font-size: 13px; font-weight: 600; }
+.broadcast-actions > :is(#broadcast-pause, #broadcast-end) { border: 1px solid #eaeaea; background: #ffffff59; color: #333; box-shadow: 0 0 6px #0000001a; }
+#broadcast-pause { width: 32px; padding: 0; }
+#broadcast-end { padding: 0 16px; font-size: 16px; color: #000; }
+
+.broadcast-stage { min-height: 0; padding: 6px 16px; }
+.broadcast-stage-with-slides .composition-art:not([data-even]) .material-slot { bottom: 31px; }
+.broadcast-stage-with-slides [data-even][data-count="1"] {
+  --camera-width: min(calc((100cqw - 4px) / 2), calc((100cqh - 31px) * 16 / 9));
+}
+.broadcast-stage-with-slides [data-even][data-count="1"]:is([data-shape="square"], [data-shape="circle"]) {
+  --common-height: min(calc(100cqh - 31px), calc((100cqw - 4px) * 9 / 25));
+  --camera-width: var(--common-height);
+}
+.broadcast-overlay-bottom-right .camera-windows { margin: 0; }
+.prototype:is([data-window-size="wide"], [data-window-size="narrow"]) .broadcast-overlay-bottom-right .material-slot {
+  bottom: 31px;
+}
+.broadcast-stage [data-kind="side"][data-count="4"] { --camera-width: min(var(--camera-size), calc((100cqh - 12px) * 16 / 36)); }
+.broadcast-stage [data-kind="side"][data-count="4"] .camera-window { max-width: none; }
+
+.broadcast-stage .composition-art { overflow: visible; background: transparent; }
+.broadcast-stage .camera-window,
+.broadcast-stage .material-window {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  box-shadow: 0 0 8px #00000024;
+  background: #f8f8f8;
+}
+.broadcast-stage :is([data-shape="square"], [data-shape="circle"]) .camera-window:not(.screen-share-window) {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.broadcast-stage :is([data-shape="square"], [data-shape="circle"]) .camera-picture { box-shadow: 0 0 8px #00000024; }
+.broadcast-stage [data-shape="square"] .camera-picture { border-radius: 22px; }
+.broadcast-stage :is(.camera-window, .broadcast-slide-image) img { position: absolute; inset: 0; }
+.broadcast-slide-image { position: absolute; inset: 0; }
+.broadcast-stage .broadcast-slide-image img { object-fit: contain; }
+
+.broadcast-stage .broadcast-screen-picture {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background: #dce4eb;
+}
+.screen-share-desktop {
+  display: grid;
+  grid-template-rows: 12% 1fr;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  color: #223245;
+  overflow: hidden;
+}
+.screen-share-browser { display: flex; align-items: center; gap: 2%; padding: 0 4%; background: #e8ecf1; }
+.screen-share-browser i { width: 2.5%; aspect-ratio: 1; border-radius: 50%; background: #a6b4c4; }
+.screen-share-browser i:first-child { background: #e18079; }
+.screen-share-browser > span { flex: 1; height: 45%; margin-left: 3%; background: #fff; border-radius: 6px; }
+.screen-share-page { display: grid; grid-template-columns: 23% 1fr; min-height: 0; }
+.screen-share-sidebar { display: flex; flex-direction: column; gap: 8%; background: #f1f4f7; padding: 17% 13%; }
+.screen-share-sidebar i { height: 6%; border-radius: 2px; background: #c0cbd7; }
+.screen-share-sidebar i:first-child { background: #6e9bc8; }
+.screen-share-document { display: flex; flex-direction: column; gap: 7%; padding: 6% 9%; min-height: 0; overflow: hidden; }
+.screen-share-document strong { font-size: clamp(5px, 5cqw, 18px); line-height: 1; font-weight: 600; white-space: nowrap; }
+.screen-share-document > span:not(.screen-share-chart) { height: 4%; width: 90%; border-radius: 2px; background: #d5dee7; }
+.screen-share-document > span:nth-child(3) { width: 68%; }
+.screen-share-chart { display: flex; gap: 6%; align-items: end; height: 45%; padding: 4% 5% 0; background: #f4f7fa; }
+.screen-share-chart i { width: 14%; background: #789fc9; height: 45%; }
+.screen-share-chart i:nth-child(2) { height: 70%; }
+.screen-share-chart i:nth-child(3) { height: 56%; }
+.screen-share-chart i:nth-child(4) { height: 88%; }
+.screen-share-chart i:nth-child(5) { height: 75%; }
+
+.broadcast-name {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+  min-height: 30px;
+  padding: 2px 14px 6px;
+  overflow: hidden;
+  border-radius: 0 22px 0 0;
+  background: #0006;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.broadcast-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.broadcast-stage :is([data-shape="square"], [data-shape="circle"]) .camera-window .broadcast-name {
+  left: calc((100% - 100% * 9 / 16) / 2);
+  min-width: min(90px, 56.25%);
+  max-width: 56.25%;
+  border-radius: 0 22px 0 22px;
+}
+.broadcast-stage [data-shape="circle"] .camera-window .broadcast-name {
+  box-shadow: 0 0 8px #00000024;
+}
+.broadcast-stage [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) {
+  --camera-ratio: 1;
+}
+.broadcast-stage [data-kind="camera"]:is([data-shape="square"], [data-shape="circle"]) .camera-window:not(.screen-share-window) {
+  aspect-ratio: 1;
+  max-width: min(100%, 100cqh);
+}
+.broadcast-stage [data-kind="camera"][data-count="4"]:is([data-shape="square"], [data-shape="circle"]) .camera-windows {
+  --camera-cell: calc((min(100cqw, 100cqh) - 4px) / 2);
+}
+.broadcast-stage :is([data-kind="camera"], [data-even][data-count="1"]):is([data-shape="square"], [data-shape="circle"]) .camera-window .broadcast-name {
+  left: 0;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+}
+.broadcast-stage :is([data-kind="camera"], [data-even][data-count="1"])[data-shape="square"] .camera-window {
+  overflow: hidden;
+}
+.broadcast-speaking { position: absolute; bottom: 3px; left: 14px; width: 9px; height: 3px; border-radius: 2px; background: #24b83f; box-shadow: 11px 0 #24b83f; }
+.broadcast-stage :is([data-kind="side"], [data-kind="overlay"], [data-count="4"]) .camera-window { container-type: inline-size; }
+.broadcast-stage :is([data-kind="side"], [data-kind="overlay"], [data-count="4"]) .camera-window .broadcast-name {
+  padding-inline: clamp(4px, 7cqw, 14px);
+}
+
+.broadcast-tools { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 6px 6px 6px 0; }
+.broadcast-tools-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 4px;
+  border-radius: 100px;
+  background: #f8f8f8;
+  box-shadow: 0 0 3px #0000001a;
+}
+.broadcast-icon { display: grid; place-items: center; font: normal 24px/1 "cbuc-icons24"; }
+.broadcast-tools .broadcast-icon { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 0; background: transparent; color: #656c87; position: relative; }
+.broadcast-tools .broadcast-icon.broadcast-active { color: #298e3c; }
+.broadcast-settings {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: minmax(0, 479px) 133px;
+  align-items: start;
+  gap: 24px;
+  width: min(700px, calc(100% - 40px));
+  height: min(672px, calc(100% - 32px));
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 23px #0000001f, 0 0 8px #0000001f;
+  font-size: 15px;
+}
+.broadcast-settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 16px;
+}
+#broadcast-settings-preview .preview-panel { margin: 0; padding: 0; border-radius: 0; }
+#broadcast-settings-preview .stage { min-height: 303px; }
+#broadcast-settings-preview .video-preview { height: 236px; }
+#broadcast-settings-preview .preview-controls { gap: 12px; }
+#broadcast-settings-preview .preview-controls strong { margin-right: 42px; }
+#broadcast-settings-layouts { min-width: 0; }
+#layout-editor.embedded-layout-editor {
+  display: block;
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0 10px 8px;
+  box-shadow: 0 0 8px #0000000f;
+  overflow: visible;
+}
+#layout-editor.embedded-layout-editor :is([data-command="apply"], [data-command="close"]) { display: none; }
+.broadcast-settings-inline #broadcast-settings-preview .stage { min-height: 0; overflow: visible; }
+.broadcast-settings-inline #broadcast-settings-preview .sections { border-radius: 0 14px 14px 0; }
+.broadcast-settings-inline #broadcast-settings-preview .video { display: flex; flex-direction: column; min-width: 0; }
+.broadcast-settings-inline #broadcast-settings-preview .video-label { flex-shrink: 0; }
+.broadcast-settings-inline #layout-editor.embedded-layout-editor {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.broadcast-settings-inline #layout-editor .layout-editor-bar { min-height: 38px; gap: 2px; }
+.broadcast-settings-inline #layout-editor .layout-editor-bar button:not([data-command="templates"]) { width: 28px; height: 28px; }
+.broadcast-settings-inline #layout-editor .layout-editor-bar :is([data-command="previous"], [data-command="next"]) { width: 24px; height: 24px; }
+.broadcast-settings-inline #layout-editor .layout-editor-bar [data-command="templates"] { font-size: 14px; }
+.broadcast-settings-inline #layout-editor .editor-template-controls:has([data-command="templates"]:disabled) { display: none; }
+.broadcast-settings-inline #layout-stage {
+  flex: none;
+  width: calc(100% + 8px);
+  margin-inline: -8px 0;
+  aspect-ratio: 16 / 9;
+}
+.broadcast-settings-inline .broadcast-settings-reactions { margin-top: 0; }
+#layout-editor.embedded-layout-editor #layout-stage .composition-art {
+  --camera-size: var(--camera-request);
+  --embedded-ratio: 16 / 9;
+  --embedded-gap: calc(4px * (var(--embedded-count) - 1));
+  --embedded-stack: min(calc(var(--camera-size) * var(--camera-shape-factor, 1)), calc((100cqh - var(--embedded-gap) - 8px) * var(--embedded-ratio) / var(--embedded-count)));
+}
+#layout-editor.embedded-layout-editor #layout-stage :is([data-shape="square"], [data-shape="circle"]) { --embedded-ratio: 1; }
+#layout-editor.embedded-layout-editor #layout-stage [data-kind="camera"]:not([data-count="1"]) .camera-windows {
+  --embedded-rows: round(up, calc(var(--embedded-count) / var(--embedded-columns)), 1);
+  --embedded-cell: min(calc((100cqw - 4px * (var(--embedded-columns) - 1)) / var(--embedded-columns)), calc((100cqh - 4px * (var(--embedded-rows) - 1)) * var(--embedded-ratio) / var(--embedded-rows)));
+  grid-template-columns: repeat(var(--embedded-columns), var(--embedded-cell));
+}
+#layout-editor.embedded-layout-editor #layout-stage [data-kind="camera"]:not([data-count="1"]) .camera-window { max-width: none; }
+#layout-editor.embedded-layout-editor #layout-stage :is([data-kind="side"], [data-kind="overlay"]):not([data-even]):not([data-row]):not([data-count="1"]) { --camera-width: var(--embedded-stack); }
+#layout-editor.embedded-layout-editor #layout-stage :is([data-kind="side"], [data-kind="overlay"]):not([data-even]):not([data-row]) .camera-window { max-width: none; }
+#layout-editor.embedded-layout-editor #layout-stage [data-kind="overlay"]:not([data-row]) .camera-windows { max-width: none; }
+#layout-editor.embedded-layout-editor #layout-stage [data-even]:not([data-count="1"]) {
+  --half-width: calc((100cqw - 4px) / 2);
+  --stack-width: min(var(--embedded-stack), var(--half-width));
+  --camera-width: var(--stack-width);
+  --demo-width: min(calc(100cqw - var(--camera-width) - 4px), calc(100cqh * 16 / 9));
+}
+#layout-editor.embedded-layout-editor #layout-stage [data-even]:not([data-count="1"]) .camera-windows { width: var(--stack-width); height: auto; justify-self: center; }
+#layout-editor.embedded-layout-editor #layout-stage [data-even]:not([data-count="1"]) .camera-window { max-width: none; }
+#layout-editor.embedded-layout-editor #layout-stage [data-even]:not([data-count="1"]):is([data-shape="square"], [data-shape="circle"]) {
+  --embedded-rows: round(up, calc(var(--embedded-count) / var(--embedded-columns)), 1);
+  --embedded-half-cell: min(var(--camera-size), calc((var(--half-width) - 4px * (var(--embedded-columns) - 1)) / var(--embedded-columns)), calc((100cqh - 4px * (var(--embedded-rows) - 1)) / var(--embedded-rows)));
+  --camera-width: calc(var(--embedded-columns) * var(--embedded-half-cell) + 4px * (var(--embedded-columns) - 1));
+}
+#layout-editor.embedded-layout-editor #layout-stage [data-even]:not([data-count="1"]):is([data-shape="square"], [data-shape="circle"]) .camera-windows {
+  width: var(--camera-width);
+  grid-template-columns: repeat(var(--embedded-columns), var(--embedded-half-cell));
+  place-content: center;
+}
+#layout-editor.embedded-layout-editor #layout-stage [data-row] {
+  --row-width: min(calc((100cqw - var(--embedded-gap)) / var(--embedded-count)), calc(100cqh * .24 * var(--embedded-ratio)), calc(var(--camera-size) * var(--camera-shape-factor, 1)));
+  --row-height: calc(var(--row-width) / var(--embedded-ratio));
+}
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .composition-panels { display: block; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .material-slot { inset: calc(var(--row-height) + 4px) 0 0; width: auto; height: auto; justify-items: center; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row="bottom"] .material-slot { inset: 0 0 calc(var(--row-height) + 4px); }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .camera-windows { position: absolute; inset: 0 0 auto; display: flex; justify-content: center; gap: 4px; width: 100%; max-width: none; height: var(--row-height); margin: 0; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row="bottom"] .camera-windows { inset: auto 0 0; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .camera-window { width: var(--row-width); max-width: none; aspect-ratio: var(--embedded-ratio); }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .camera-windows { align-items: center; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .camera-compact { width: min(calc(var(--row-height) / 2), var(--row-width)); aspect-ratio: 1; border-radius: 50%; }
+#layout-editor.embedded-layout-editor #layout-stage [data-row] .camera-compact .camera-picture { border-radius: 50%; }
+#layout-editor.embedded-layout-editor #layout-stage [data-dragging] .camera-windows { inset: var(--drag-top) auto auto var(--drag-left); }
+#layout-editor.embedded-layout-editor #layout-stage .camera-resize { width: 12px; height: 12px; }
+#layout-editor.embedded-layout-editor #layout-stage [data-resize="top"] { transform: translate(-50%, -50%); }
+#layout-editor.embedded-layout-editor #layout-stage [data-resize="bottom"] { transform: translate(-50%, 50%); }
+.editor-overflow { position: absolute; inset: 0; display: grid; place-items: center; color: #656c87; font: 400 13px Inter, sans-serif; background: #f6f6f6bf; border-radius: inherit; }
+.broadcast:has(#layout-editor.embedded-layout-editor[open])::after { display: none; }
+.broadcast-settings h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.2115px;
+}
+.broadcast-settings-layouts {
+  display: grid;
+  gap: 12px;
+}
+.broadcast-settings .composition-tile .layout-card {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 3px;
+  border-color: transparent;
+  box-shadow: 0 0 4px #0000000f;
+}
+.broadcast-settings .layout-card:focus-visible { outline-offset: -2px; }
+.broadcast-settings-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: start;
+}
+.broadcast-settings-reactions section {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.broadcast-settings-reactions > section:first-child { flex: 0 1 342px; }
+.broadcast-settings-emoji {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.broadcast-settings-emoji span, .broadcast-settings-hand {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.broadcast-settings .reaction-inactive { opacity: 0.3; }
+.broadcast-settings-voice { justify-items: center; }
+.broadcast-settings-tabs { display: grid; padding-inline: 4px; }
+.broadcast-settings-tabs span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 31px;
+  padding-inline: 16px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  letter-spacing: -0.2115px;
+}
+.broadcast-settings-tab-active {
+  background: #ebf4ff;
+  font-weight: 600;
+}
+.broadcast-settings-tab-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  border-radius: 4px;
+  background: #cc3d00;
+}
+.broadcast-settings-actions {
+  position: absolute;
+  top: 8px;
+  right: -14px;
+  display: flex;
+  border-radius: 100px;
+  background: #cdcdcdcc;
+}
+.broadcast-settings-actions button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+}
+#broadcast-settings-apply {
+  background: #12a12c;
+  color: white;
+  box-shadow: 0 0 3px #0000001a;
+}
+#broadcast-settings-apply .kit-icon { font-size: 16px; }
+@media (max-width: 600px) {
+  .broadcast-settings { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; grid-template-rows: minmax(0, 1fr) auto; }
+  .broadcast-settings-tabs { display: flex; overflow-x: auto; }
+  .broadcast-settings-tabs span { padding-inline: 8px; font-size: 12px; }
+}
+.broadcast-mic.broadcast-active::after { content: ""; position: absolute; bottom: 3px; left: 15px; width: 14px; height: 4px; background: url(assets/broadcast/6b3cf.svg) center / auto no-repeat; transform: rotate(90deg); }
+.broadcast-quality { display: grid; place-items: center; width: 32px; height: 32px; margin: 6px; border: 2px solid #24b83f; border-radius: 50%; color: #8991a9; font-size: 10px; }
+
+.broadcast-slides { z-index: 2; position: absolute; bottom: 6px; right: 16px; display: flex; align-items: center; gap: 5px; height: 27px; border-radius: 30px; background: #f8f8f8; }
+.broadcast-slide-arrow { display: grid; place-items: center; align-self: stretch; flex: 0 0 min(30px, 16%); border-radius: 30px; background: #eee; color: #8991a9; }
+.broadcast-slide-arrow:last-child { flex-basis: min(55px, 23%); background: #ef7338; color: #fff; }
+.broadcast-slide-arrow::before { content: ""; border-block: 6px solid transparent; border-right: 7px solid currentColor; }
+.broadcast-slide-arrow:last-child::before { transform: rotate(180deg); }
+.broadcast-slide-number { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; background: #fff; color: #656c87; box-shadow: 0 0 4px #0000001a; }
+.slide-track { height: 2px; flex: 1; background: #d2d6da; }
+
+#broadcast-controls { margin-top: 4px; overflow: auto; }
+.broadcast-option { border: 0; padding: 0; margin: 0; min-width: 0; }
+.broadcast-option legend { padding: 2px 6px; color: #05121e; font: 400 13px/1.4 Inter, sans-serif; text-transform: uppercase; }
+.broadcast-count { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
+.broadcast-count legend { float: left; flex: 1; text-transform: none; color: #656c87; }
+.broadcast-count label { position: relative; cursor: pointer; }
+.broadcast-count input { position: absolute; opacity: 0; }
+.broadcast-count span { display: block; border-radius: 14px; padding: 2px 10px; background: #fff; }
+.broadcast-count input:checked + span { background: #05121e; color: white; }
+.broadcast-count input:focus-visible + span { outline: 2px solid #2562aa; }
+.broadcast-template { display: grid; gap: 4px; }
+.broadcast-template select { width: 100%; font: inherit; }
+
+@media (max-width: 980px) {
+  .broadcast-tools-group { gap: 4px; }
+}
+@media (max-width: 550px) {
+  .broadcast { grid-template-columns: minmax(0, 1fr) 40px; }
+  .broadcast-header, .broadcast-stage { padding-inline: 8px; }
+  .broadcast-header h1 { font-size: 13px; }
+  .broadcast-actions { gap: 4px; }
+  #broadcast-end { padding-inline: 6px; font-size: 12px; }
+  .broadcast-timer { min-width: 0; font-size: 11px; }
+  .broadcast-tools .broadcast-icon { width: 30px; height: 30px; font-size: 17px; }
+  .broadcast-quality { margin-inline: 0; width: 26px; height: 26px; }
+  .broadcast-mic.broadcast-active::after { left: 8px; }
+}
+
+.prototype:is([data-window-size="wide"], [data-window-size="narrow"]) .broadcast {
+  container: broadcast-window / size;
+}
+.prototype:is([data-window-size="wide"], [data-window-size="narrow"]) .broadcast-tools-group {
+  gap: clamp(1px, calc((100cqh - 510px) / 14), 12px);
+}
+.prototype:is([data-window-size="wide"], [data-window-size="narrow"]) .broadcast-tools .broadcast-icon {
+  height: clamp(12px, calc((100cqh - 65px) / 15), 44px);
+  font-size: clamp(10px, 4.4cqh, 24px);
+}
+@container broadcast-window (max-height: 400px) {
+  .broadcast-mic.broadcast-active::after { display: none; }
+  .broadcast-quality { width: 24px; height: 24px; margin-block: 0; }
+  .broadcast-tools-group { padding-block: 2px; }
+}
+
+.broadcast-overflow .composition-art {
+  --stack-limit: calc((100cqh - 8px - 4px * (var(--overflow-slots) - 1)) * 16 / (9 * var(--overflow-slots)));
+}
+.broadcast-overflow [data-kind="camera"] .camera-windows {
+  --rows: round(up, calc(var(--overflow-slots) / var(--camera-grid-columns)), 1);
+  --cell-width: min(calc((100cqw - 4px * (var(--camera-grid-columns) - 1)) / var(--camera-grid-columns)), calc((100cqh - 4px * (var(--rows) - 1)) * var(--camera-ratio, 16 / 9) / var(--rows)));
+  grid-template-columns: repeat(var(--camera-grid-columns), var(--cell-width));
+}
+.broadcast-overflow [data-kind="camera"] .camera-window { max-width: none; }
+.broadcast-overflow [data-kind="side"] { --camera-width: min(var(--camera-size), var(--stack-limit)); }
+.broadcast-overflow [data-kind="overlay"] .camera-windows { max-width: var(--stack-limit); }
+.broadcast-overflow [data-even] {
+  --stack-width: min(var(--camera-size), var(--camera-width), var(--stack-limit));
+}
+.broadcast-overflow [data-even] .camera-windows {
+  width: var(--stack-width);
+  height: auto;
+  justify-self: center;
+}
+.broadcast-half-grid [data-even] .camera-windows {
+  --rows: round(up, calc(var(--overflow-slots) / var(--camera-grid-columns)), 1);
+  --cell-width: min(var(--camera-size), calc((var(--camera-width) - 4px * (var(--camera-grid-columns) - 1)) / var(--camera-grid-columns)), calc((100cqh - 4px * (var(--rows) - 1)) / var(--rows)));
+  width: 100%;
+  height: 100cqh;
+  grid-template-columns: repeat(var(--camera-grid-columns), var(--cell-width));
+  place-content: center;
+}
+.broadcast-half-grid [data-even] .camera-window:not(.screen-share-window) {
+  aspect-ratio: 1;
+  max-width: none;
+}
+.broadcast-half-grid [data-even] .camera-window .broadcast-name {
+  left: 0;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+}
+.broadcast-half-grid [data-shape="square"] .camera-window { overflow: hidden; }
+.broadcast-stage [data-kind="half"]:not([data-count="1"]) {
+  --half-width: min(calc((100cqw - 4px) / 2), calc(100cqh * 16 / 9));
+  --stack-count: var(--overflow-slots, 4);
+  --stack-width: min(var(--camera-size), var(--half-width), calc((100cqh - 4px * (var(--stack-count) - 1)) * 16 / (9 * var(--stack-count))));
+  --camera-width: var(--stack-width);
+  --demo-width: min(calc(100cqw - var(--camera-width) - 4px), calc((100cqh - 31px) * 16 / 9));
+  --common-height: min(100cqh, calc(var(--demo-width) * 9 / 16));
+}
+.broadcast-half-grid [data-kind="half"]:not([data-count="1"]) {
+  --rows: round(up, calc(var(--overflow-slots) / var(--camera-grid-columns)), 1);
+  --cell-width: min(var(--camera-size), calc((var(--half-width) - 4px * (var(--camera-grid-columns) - 1)) / var(--camera-grid-columns)), calc((100cqh - 4px * (var(--rows) - 1)) / var(--rows)));
+  --camera-width: calc(var(--camera-grid-columns) * var(--cell-width) + 4px * (var(--camera-grid-columns) - 1));
+}
+.broadcast-half-grid [data-kind="half"]:not([data-count="1"]) .camera-windows {
+  --cell-width: inherit;
+}
+.broadcast-overflow .camera-window { container-type: inline-size; }
+.broadcast-overflow .camera-window:has(.broadcast-avatar-group) {
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.broadcast-avatar-group {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.broadcast-avatar {
+  position: relative;
+  container-type: inline-size;
+  width: min(calc((100% - 8px) / 3), 48px, 100cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+}
+.broadcast-overflow .broadcast-avatar .camera-picture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.broadcast-overflow .broadcast-avatar .broadcast-name { display: none; }
+.broadcast-overflow-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0006;
+  font-size: clamp(10px, 32cqw, 16px);
+  font-weight: 400;
+}
+
+
+.broadcast-side-stack .material-slot { bottom: 31px; }
+.broadcast-vertical-cameras .composition-art { --stack-limit: calc((100cqh - 4px * (var(--overflow-slots) - 1)) * 16 / (9 * var(--overflow-slots))); }
+.broadcast-vertical-cameras [data-kind="overlay"] .material-slot { bottom: 31px; }
+.broadcast-vertical-cameras [data-kind="overlay"] .camera-windows { margin: 0; }
+.broadcast-vertical-cameras [data-kind="overlay"][data-count="4"] .camera-windows,
+.broadcast-vertical-cameras [data-kind="overlay"][data-count="4"] .camera-window {
+  max-width: calc((100cqh - 12px) * 16 / 36);
+}
+.broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) {
+  --camera-width: calc(var(--camera-size) * 9 / 16);
+}
+.broadcast-stage.broadcast-vertical-cameras:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) {
+  --stack-count: var(--overflow-slots, 4);
+  --camera-width: min(calc(var(--camera-size) * 9 / 16), calc((100cqh - 4px * (var(--stack-count) - 1)) / var(--stack-count)));
+}
+.broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) .camera-window:not(.screen-share-window) {
+  aspect-ratio: 1;
+}
+.broadcast-stage:not(.broadcast-camera-row) :is([data-kind="side"], [data-kind="overlay"]):is([data-shape="square"], [data-shape="circle"]):not([data-even]) .camera-window .broadcast-name,
+.broadcast-camera-row :is([data-shape="square"], [data-shape="circle"]) .camera-window .broadcast-name {
+  left: 0;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+}
+
+.broadcast-camera-row {
+  --camera-strip-height: min(var(--camera-strip-request, 100px), 24cqh);
+  --camera-row-ratio: 16 / 9;
+  container-type: size;
+}
+.broadcast-camera-row:has(:is([data-shape="square"], [data-shape="circle"])) {
+  --camera-row-ratio: 1;
+}
+.broadcast-camera-row .composition-panels { display: block; }
+.broadcast-camera-row .composition-art .material-slot {
+  inset: calc(var(--camera-strip-height) + 12px) 0 32px;
+  width: auto;
+  height: auto;
+}
+.broadcast-row-bottom .composition-art .material-slot {
+  inset: 0 0 calc(var(--camera-strip-height) + 36px);
+}
+.broadcast-camera-row .composition-art .camera-windows {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: none;
+  height: var(--camera-strip-height);
+  margin: 0;
+}
+.broadcast-row-bottom .composition-art .camera-windows { inset: auto 0 0; }
+.broadcast-camera-row .composition-art .camera-window {
+  width: min(calc((100% - 12px) / 4), calc(var(--camera-strip-height) * var(--camera-row-ratio)));
+  aspect-ratio: var(--camera-row-ratio);
+  min-width: 0;
+  max-width: none;
+  flex: 0 1 auto;
+}
+.broadcast-camera-row .composition-art .camera-compact {
+  flex: 0 0 min(9%, calc(var(--camera-strip-height) / 2));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.broadcast-camera-row .camera-window:not(.camera-compact) + .camera-compact { margin-left: 8px; }
+.broadcast-camera-row .camera-compact .broadcast-overflow-badge {
+  background: #0006;
+  font-size: clamp(10px, 32cqw, 16px);
+  font-weight: 400;
+}
+.broadcast-camera-row .camera-compact .camera-picture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  border-radius: 50%;
+}
+.broadcast-camera-row .camera-compact .broadcast-name { display: none; }
+
+/* Screen sharing is a landscape video source, independent of the camera mask. */
+.broadcast-stage .composition-art .screen-share-window {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  align-self: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f8f8f8;
+  box-shadow: 0 0 8px #00000024;
+}
+.broadcast-stage .composition-art .screen-share-window .camera-picture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  transform: none;
+  border-radius: inherit;
+  box-shadow: none;
+}
+.broadcast-stage .composition-art[data-shape] .screen-share-window .broadcast-name {
+  left: 0;
+  min-width: min(90px, 100%);
+  max-width: 100%;
+  border-radius: 0 22px 0 0;
+  box-shadow: none;
+}
+
+/* A shared screen and one presenter use the same proportional split as 50/50. */
+.broadcast-stage [data-kind="camera"][data-count="2"]:has(.screen-share-window) .camera-windows {
+  --pair-height: min(100cqh, calc((100cqw - 4px) * 9 / 32));
+  grid-template-columns: repeat(2, calc(var(--pair-height) * 16 / 9));
+  align-items: center;
+}
+.broadcast-stage [data-kind="camera"][data-count="2"]:is([data-shape="square"], [data-shape="circle"]):has(.screen-share-window) .camera-windows {
+  --pair-height: min(100cqh, calc((100cqw - 4px) * 9 / 25));
+  grid-template-columns: calc(var(--pair-height) * 16 / 9) var(--pair-height);
+}
+.broadcast-stage [data-kind="camera"][data-count="2"]:has(.screen-share-window) .camera-window {
+  max-width: none;
+}
+
+
+.camera-picture:has(.camera-sprite) { container-type: size; }
+.camera-sprite {
+  --sprite-cell-ratio: 2;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--sprite-cell-ratio)));
+  height: max(100cqh, calc(100cqw / var(--sprite-cell-ratio)));
+  transform: translate(-50%, -50%);
+  background-image: url(assets/broadcast/participants.jpg);
+  background-repeat: no-repeat;
+  background-size: 200% 400%;
+  background-position: calc(var(--sprite-col) * 100%) calc(var(--sprite-row) * 100% / 3);
+}
+
+  </style>
+</head>
+<body>
+  <main class="prototype" data-window-size="standard">
+    <section class="desktop" id="webinar-card" aria-label="Карточка вебинара">
+      <div class="webinar">
+        <header class="banner">
+          <div class="actions"><button id="save">Сохранить <span class="kit-icon" aria-hidden="true">&#xe616;</span></button><button id="publish">Опубликовать</button></div>
+          <h1>Компоновки вебинара</h1>
+        </header>
+        <div class="workspace">
+          <div class="content" id="content">
+            <div id="card-transmission">
+            <section class="preview-panel" aria-label="Оформление превью трансляции">
+              <div class="preview-controls">
+                <span class="logo-control"><span class="kit-icon" aria-hidden="true">&#xe671;</span>Логотип</span>
+                <span class="preview-background"><i aria-hidden="true"></i>Фон</span>
+                <span class="preview-text"><i aria-hidden="true"></i>Текст</span>
+                <strong>Разделы</strong>
+              </div>
+              <div class="stage">
+                <div class="video">
+                  <div class="video-label">Вебинар <span aria-hidden="true"></span></div>
+                  <div class="video-preview"><span class="avatar-preview"><img src="assets/69b80.svg" alt=""></span></div>
+                </div>
+                <ul class="sections" aria-label="Разделы трансляции">
+                  <li><span class="kit-icon" aria-hidden="true">&#xe93d;</span>Материалы</li>
+                  <li><span class="kit-icon" aria-hidden="true">&#xe90f;</span>Чат</li>
+                  <li><span class="kit-icon" aria-hidden="true">&#xeb3c;</span>Вопросы</li>
+                  <li><span class="kit-icon" aria-hidden="true">&#xe9a6;</span>Опросы</li>
+                  <li><span class="kit-icon" aria-hidden="true">&#xeb6b;</span>Участники</li>
+                </ul>
+              </div>
+            </section>
+            <section class="layouts">
+              <header class="layouts-heading">
+                <h2>Компоновка для старта</h2>
+              </header>
+              <div id="layouts" class="layout-grid"></div>
+            </section>
+            <section class="card-reactions" aria-label="Реакции и запрос голоса">
+              <div class="card-reaction-group">
+                <h2>Реакции</h2>
+                <div class="card-reaction-options">
+                  <button type="button" aria-label="Смех" aria-pressed="true"><img src="assets/reactions/laugh.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Праздник" aria-pressed="true"><img src="assets/reactions/party.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Нравится" aria-pressed="true"><img src="assets/reactions/like.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Огонь" aria-pressed="true"><img src="assets/reactions/fire.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Восторг" aria-pressed="true"><img src="assets/reactions/love.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Удивление" aria-pressed="false"><img src="assets/reactions/surprise.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Грусть" aria-pressed="false"><img src="assets/reactions/sad.png" alt="" width="32" height="34"></button>
+                  <button type="button" aria-label="Не нравится" aria-pressed="false"><img src="assets/reactions/dislike.png" alt="" width="32" height="34"></button>
+                </div>
+              </div>
+              <div class="card-reaction-group card-voice-request">
+                <h2>Запрос голоса</h2>
+                <button type="button" aria-label="Разрешить запрос голоса" aria-pressed="true"><img src="assets/reactions/wave.png" alt="" width="32" height="34"></button>
+              </div>
+            </section>
+            </div>
+            <section id="card-plan" class="webinar-plan" aria-label="План вебинара" hidden>
+              <header class="plan-toolbar">
+                <button type="button" class="plan-add" id="plan-add-row" aria-label="Добавить пункт"><span class="kit-icon" aria-hidden="true">&#xeadd;</span></button>
+                <div class="plan-view-switch"><span class="plan-view-active">Внутренний план</span><span>Для участников</span></div>
+              </header>
+              <div class="plan-list" id="plan-list"></div>
+            </section>
+          </div>
+          <aside class="card-tabs" aria-label="Вкладки карточки">
+            <ul>
+              <li>Описание</li>
+              <li>Участники <small>9</small></li>
+              <li>Параметры</li>
+              <li>Оформление</li>
+              <li>Рассылка</li>
+              <li data-card-tab="plan"><button type="button" aria-controls="card-plan">План</button></li>
+              <li>Материалы</li>
+              <li data-card-tab="transmission" aria-current="true"><button type="button" aria-controls="card-transmission" aria-current="page">Трансляция</button></li>
+              <li>Реклама</li>
+              <li>Вопросы <small>2</small></li>
+              <li>Опросы <small>1</small></li>
+              <li>Чат</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+      <aside class="toolbar" aria-label="Панель инструментов">
+        <button aria-label="Закрыть панель" id="close"><img src="assets/a9caf.svg" alt=""></button>
+        <span class="toolbar-icon" aria-hidden="true">&#xea2f;</span>
+        <span class="toolbar-icon" aria-hidden="true">&#xebbb;</span>
+        <span class="toolbar-icon" aria-hidden="true">&#xe6a7;</span>
+        <span class="toolbar-icon" aria-hidden="true">&#xebb3;</span>
+        <span class="toolbar-icon" aria-hidden="true">&#xe9d9;</span>
+        <div class="toolbar-end">
+          <span class="toolbar-date">16<small>чт</small></span>
+          <span class="toolbar-icon" aria-hidden="true">&#xe636;</span>
+          <span class="toolbar-icon" aria-hidden="true">&#xe65d;</span>
+          <button aria-label="Справка" id="help"><img src="assets/d9537.svg" alt=""></button>
+        </div>
+      </aside>
+      <section id="plan-layout-menu" class="plan-layout-menu" role="dialog" aria-label="Шаблоны компоновок" hidden></section>
+      <section id="plan-material-panel" class="plan-material-panel" role="dialog" aria-label="Материалы" hidden></section>
+      <dialog id="layout-editor" aria-label="Редактирование компоновки">
+        <header class="layout-editor-bar">
+          <div class="editor-template-controls">
+            <div class="editor-template-arrows">
+              <button type="button" data-command="previous" aria-label="Предыдущий шаблон"><span aria-hidden="true">&#xe9a9;</span></button>
+              <button type="button" data-command="next" aria-label="Следующий шаблон"><span aria-hidden="true">&#xe9a9;</span></button>
+            </div>
+            <button type="button" data-command="templates">Шаблон</button>
+          </div>
+          <span class="editor-spacer"></span>
+          <button type="button" data-command="undo" aria-label="Отменить изменение">&#xe6cf;</button>
+          <button type="button" data-command="redo" aria-label="Повторить изменение">&#xe6ca;</button>
+          <button type="button" data-command="reset" aria-label="Сбросить настройки">&#xe629;</button>
+          <button type="button" data-command="apply" aria-label="Применить">&#xe75e;</button>
+          <button type="button" data-command="close" aria-label="Закрыть"><img src="assets/a9caf.svg" alt=""></button>
+        </header>
+        <div id="layout-stage"></div>
+        <div id="layout-options" hidden></div>
+      </dialog>
+    </section>
+    <section class="desktop broadcast" id="webinar-broadcast" aria-label="Трансляция вебинара" hidden>
+      <div class="broadcast-main">
+        <header class="broadcast-header">
+          <h1>Kinfolk: Тихие рецепты и истории</h1>
+          <div class="broadcast-actions">
+            <span id="broadcast-timer" class="broadcast-timer">• 03:52</span>
+            <span id="broadcast-pause" class="broadcast-icon" aria-label="Пауза">&#xe639;</span>
+            <span id="broadcast-end">Завершить</span>
+          </div>
+        </header>
+        <div class="broadcast-stage" id="broadcast-stage" aria-label="Сцена трансляции"></div>
+        <div class="broadcast-slides" id="broadcast-slides" aria-label="Слайд 1" hidden>
+          <span class="broadcast-slide-arrow" aria-hidden="true"></span>
+          <span class="broadcast-slide-number">1</span>
+          <span class="slide-track" aria-hidden="true"></span>
+          <span class="broadcast-slide-arrow" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="broadcast-tools" aria-label="Панель трансляции">
+        <div class="broadcast-tools-group">
+          <span class="broadcast-icon" title="Материалы">&#xe93d;</span>
+          <span class="broadcast-icon" title="Чат">&#xe90f;</span>
+          <span class="broadcast-icon" title="Вопросы">&#xeb3c;</span>
+          <span class="broadcast-icon" title="Опросы">&#xe9a6;</span>
+          <span class="broadcast-icon" title="Участники">&#xeb6b;</span>
+        </div>
+        <div class="broadcast-tools-group">
+          <span class="broadcast-icon broadcast-mic broadcast-active" id="broadcast-mic" aria-label="Микрофон">&#xe9b1;</span>
+          <span class="broadcast-icon broadcast-active" id="broadcast-camera" aria-label="Камера">&#xe6a0;</span>
+          <span class="broadcast-icon" title="Звук">&#xe90e;</span>
+          <span class="broadcast-icon" title="Доска рисования">&#xeabd;</span>
+          <span class="broadcast-icon" id="broadcast-share" aria-label="Показывать презентацию">&#xe730;</span>
+          <button type="button" class="broadcast-icon" id="broadcast-settings-button" title="Настройки" aria-label="Настройки" aria-expanded="false" aria-controls="broadcast-settings">&#xe61b;</button>
+          <span class="broadcast-quality" title="Качество трансляции">99%</span>
+        </div>
+      </aside>
+      <section class="broadcast-settings" id="broadcast-settings" role="dialog" aria-label="Настройки трансляции" hidden>
+        <div class="broadcast-settings-content">
+          <div id="broadcast-settings-preview"></div>
+          <section class="broadcast-settings-layouts" aria-labelledby="broadcast-settings-title">
+            <h2 id="broadcast-settings-title">Компоновка на сцене</h2>
+            <div id="broadcast-settings-layouts"></div>
+          </section>
+          <div class="broadcast-settings-reactions">
+            <section>
+              <h2>Реакции</h2>
+              <div class="broadcast-settings-emoji" aria-label="Реакции">
+                <span><img src="assets/reactions/laugh.png" alt="Смех" width="32" height="34"></span>
+                <span><img src="assets/reactions/party.png" alt="Праздник" width="32" height="34"></span>
+                <span><img src="assets/reactions/like.png" alt="Нравится" width="32" height="34"></span>
+                <span><img src="assets/reactions/fire.png" alt="Огонь" width="32" height="34"></span>
+                <span><img src="assets/reactions/love.png" alt="Восторг" width="32" height="34"></span>
+                <span class="reaction-inactive"><img src="assets/reactions/surprise.png" alt="Удивление" width="32" height="34"></span>
+                <span class="reaction-inactive"><img src="assets/reactions/sad.png" alt="Грусть" width="32" height="34"></span>
+                <span class="reaction-inactive"><img src="assets/reactions/dislike.png" alt="Не нравится" width="32" height="34"></span>
+              </div>
+            </section>
+            <section class="broadcast-settings-voice">
+              <h2>Запрос голоса</h2>
+              <span class="broadcast-settings-hand"><img src="assets/reactions/wave.png" alt="Запрос голоса" width="32" height="34"></span>
+            </section>
+          </div>
+        </div>
+        <nav class="broadcast-settings-tabs" aria-label="Разделы настроек">
+          <span>Видео и звук</span>
+          <span>Фон камеры</span>
+          <span>Запись</span>
+          <span class="broadcast-settings-tab-active" aria-current="page">Трансляция</span>
+          <span>Параметры</span>
+        </nav>
+        <div class="broadcast-settings-actions">
+          <button type="button" id="broadcast-settings-apply" aria-label="Применить настройки"><span class="kit-icon" aria-hidden="true">&#xe75e;</span></button>
+          <button type="button" id="broadcast-settings-close" aria-label="Закрыть настройки"><img src="assets/broadcast/settings-close.svg" alt="" width="28" height="28"></button>
+        </div>
+      </section>
+    </section>
+    <aside class="system" aria-label="Настройки прототипа">
+      <div class="device"><img src="assets/78a2d.svg" alt=""></div>
+      <label class="device-label preview-size">Размер окна
+        <select id="preview-window-size">
+          <option value="standard">1024 × 768 (4:3)</option>
+          <option value="wide">1280 × 720 (16:9)</option>
+          <option value="narrow" hidden>1260 × 540 (21:9) — низкое</option>
+        </select>
+      </label>
+      <div class="options">
+        <div class="option">
+          <label><input type="radio" name="view" value="card" checked>Карточка вебинара</label>
+          <label><input type="radio" name="view" value="broadcast">Трансляция вебинара</label>
+        </div>
+      </div>
+      <form id="broadcast-controls" class="options" hidden>
+        <fieldset class="broadcast-option" id="broadcast-settings-variant-options" hidden>
+          <legend>Вариант настроек</legend>
+          <div class="option">
+            <label><input type="radio" name="settingsVariant" value="separate" checked>1 — отдельный редактор</label>
+            <label><input type="radio" name="settingsVariant" value="inline">2 — редактор в превью</label>
+          </div>
+        </fieldset>
+        <fieldset class="broadcast-option">
+          <legend>Компоновка</legend>
+          <div class="option">
+            <label><input type="radio" name="scene" value="cameras" checked>Только ведущие</label>
+            <label><input type="radio" name="scene" value="both">Презентация + выступающие</label>
+            <label><input type="radio" name="scene" value="material">Только презентация</label>
+          </div>
+        </fieldset>
+        <div class="option broadcast-screen-share-option">
+          <label><input type="checkbox" name="screenShare" value="true">Скриншер (показ экрана)</label>
+        </div>
+        <fieldset class="broadcast-option" id="broadcast-shape-options">
+          <legend>Форма</legend>
+          <div class="option">
+            <label><input type="radio" name="shape" value="rectangle" checked>Прямоугольник</label>
+            <label><input type="radio" name="shape" value="square">Квадрат</label>
+            <label><input type="radio" name="shape" value="circle">Круг</label>
+          </div>
+        </fieldset>
+        <label class="option broadcast-template" id="broadcast-template-options" hidden>Шаблон
+          <select name="template">
+            <option value="0">Камера рядом с презентацией</option>
+            <option value="1">Прямоугольник поверх</option>
+            <option value="2">Круг поверх</option>
+            <option value="3">Поровну 50/50</option>
+          </select>
+        </label>
+        <label class="option broadcast-template" id="broadcast-position-options" hidden>Положение камер
+          <select name="position">
+            <option value="tl">Сверху слева</option>
+            <option value="tr" selected>Сверху справа</option>
+            <option value="bl">Снизу слева</option>
+            <option value="br">Снизу справа</option>
+          </select>
+        </label>
+        <label class="option broadcast-template" id="broadcast-size-options" hidden>Размер камер
+          <select name="cameraSize">
+            <option value="small">Маленький</option>
+            <option value="standard" selected>Стандартный</option>
+            <option value="maximum">Максимальный</option>
+          </select>
+        </label>
+        <fieldset class="broadcast-option broadcast-count" id="broadcast-count-options">
+          <legend>Количество камер</legend>
+          <label><input type="radio" name="count" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="count" value="4"><span>4</span></label>
+          <label><input type="radio" name="count" value="12"><span>12</span></label>
+        </fieldset>
+      </form>
+      <footer id="card-system-footer"><div class="status"><span class="kit-icon" aria-hidden="true">&#xe651;</span> Не показывали</div><div>Вкладка Компоновки</div><div class="credit"><span>Design</span> Байгулова Эльмира</div><div><span>Developer</span></div></footer>
+    </aside>
+  </main>
+  <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="Закрыть"><span class="kit-icon" aria-hidden="true">&#xe66c;</span></button></form><h2></h2><div id="dialog-content"></div></dialog>
+  <div id="notice" role="status"></div>
+  <script>
+const icon = (code) => '<span class="kit-icon" aria-hidden="true">&#x' + code + ';</span>';
+const byId = (id) => document.getElementById(id);
+const dialog = byId('dialog');
+const notice = byId('notice');
+let noticeTimeout;
+
+function showNotice(message) {
+  clearTimeout(noticeTimeout);
+  notice.textContent = message;
+  noticeTimeout = setTimeout(() => { notice.textContent = ''; }, 2400);
+}
+
+function openDialog(title, markup) {
+  dialog.querySelector('h2').textContent = title;
+  byId('dialog-content').innerHTML = markup;
+  if (!dialog.open) dialog.showModal();
+}
+
+byId('help').addEventListener('click', () => openDialog(
+  'Справка',
+  '<p>Выберите компоновку и настройте вид участников и демонстрации.</p>',
+));
+byId('save').addEventListener('click', () => showNotice('Настройки сохранены в текущем сеансе'));
+byId('publish').addEventListener('click', () => openDialog('Опубликовать вебинар', '<form method="dialog"><button class="apply" value="publish">Опубликовать в прототипе</button></form>'));
+dialog.addEventListener('close', () => {
+  if (dialog.returnValue === 'publish') showNotice('Вебинар опубликован в прототипе');
+  dialog.returnValue = '';
+});
+byId('close').addEventListener('click', () => {
+  const webinar = document.querySelector('.webinar');
+  webinar.hidden = !webinar.hidden;
+  byId('close').innerHTML = webinar.hidden ? icon('eb9e') : '<img src="assets/a9caf.svg" alt="">';
+  byId('close').setAttribute('aria-label', webinar.hidden ? 'Открыть панель' : 'Закрыть панель');
+});
+
+
+byId('preview-window-size').addEventListener('change', event => {
+  document.querySelector('.prototype').dataset.windowSize = event.target.value;
+});
+
+document.querySelector('.card-reactions').addEventListener('click', event => {
+  const button = event.target.closest('button[aria-pressed]');
+  if (button) button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+});
+
+const cardTabs = document.querySelector('.card-tabs');
+const webinarCard = document.querySelector('#webinar-card .webinar');
+cardTabs.addEventListener('click', event => {
+  const tab = event.target.closest('[data-card-tab]');
+  if (!tab) return;
+  const plan = tab.dataset.cardTab === 'plan';
+  webinarCard.dataset.cardTab = tab.dataset.cardTab;
+  byId('card-transmission').hidden = plan;
+  byId('card-plan').hidden = !plan;
+  if (plan) renderPlan();
+  else closePlanOverlays();
+  for (const item of cardTabs.querySelectorAll('[data-card-tab]')) {
+    if (item === tab) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+    const button = item.querySelector('button');
+    if (item === tab) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  byId('content').scrollTop = 0;
+});
+
+const planImage = (file, fit = 'cover') => `<img src="assets/plan/${file}" class="plan-image-${fit}" alt="" draggable="false">`;
+const planMaterials = [
+  { name: 'Презентация проекта', filename: 'Презентация проекта.pdf', cover: '6a54b.png', slides: ['6a54b.png','28cbb.png','1150c.png','b9f1e.png','bbe6f.png','27d06.png'] },
+  { name: 'Сравнение создания события', filename: 'Сравнение создания события.pdf', cover: '5f8c5.png', slides: ['5f8c5.png'] },
+];
+const planPortraits = ['40e8a.png','a69d7.png','a3f76.png'];
+const planRows = [
+  { title: 'Добро пожаловать', description: '<p>Коротко пройдемся о основным изменения в нашем журнале</p>', preview: 'single', names: 'Дмитров Е.', ad: true, duration: 'Длительность' },
+  { title: 'Презентация', description: '<p>Друзья, в этом году мы внесли несколько важных<br class="plan-wide-break"> обновлений, чтобы сделать наш журнал еще удобнее и<br class="plan-wide-break"> интереснее для вас:</p><div class="plan-presentation-text"><p><strong>Новый дизайн</strong> – более современный и удобный для чтения.</p><p><strong>Обновленные рубрики</strong> – добавили актуальные темы по<br class="plan-wide-break"> вашим запросам.</p><p><strong>Экспертные колонки</strong> – теперь у нас больше авторов-практиков.</p><p><strong>Удобный доступ</strong> – оптимизировали сайт и мобильное приложение.</p><p><strong>Интерактив</strong> – новые форматы: опросы, гайды, чек-листы.</p></div>', preview: 'presentation', names: 'Дмитров Е., Творогова Е., Федоров М.', attachment: true, duration: 'Длительность' },
+  { title: 'Выступление экспертов', description: '<p>Представление экспертов. Рассказ об основных направлениях разработки</p>', preview: 'group', names: 'Дмитров Е., Творогова Е., Федоров М.', duration: '25 мин' },
+  { title: 'Эксперты отвечают на вопросы', description: '<p>Ответы на вопросы от участников</p>', preview: 'group', names: 'Дмитров Е., Творогова Е., Федоров М.', duration: 'Длительность' },
+  { title: 'Эксперты отвечают на вопросы', description: '<p>Поблагодарить за внимание и анонсировать следующие вебинары</p>', preview: 'single', names: 'Дмитров Е.', duration: '5 мин' },
+];
+const initialLayouts = ['host','groupSide','group','group','host'];
+planRows.forEach((row, index) => { row.layout = initialLayouts[index]; row.material = row.attachment ? { file: 0, slide: 0 } : null; });
+function emptyPlanRow() {
+  return { title: 'Название пункта', description: '<p>Что задумано? Текст видят...</p>', names: '', layout: 'host', material: null, ad: true, duration: 'Длительность', empty: true };
+}
+planRows.push(emptyPlanRow());
+const planMenu = byId('plan-layout-menu');
+const materialPanel = byId('plan-material-panel');
+let planMenuRow = null;
+let materialRow = null;
+let materialDraft = null;
+
+function planPreview(row, index) {
+  const material = row.material && planMaterials[row.material.file];
+  const image = material ? planImage(material.slides[row.material.slide], 'contain') : planImage('c9824.png', 'contain');
+  const info = window.webinarLayouts.sharedPreview(row.layout, {
+    material: image + `<button type="button" class="plan-material-add" data-plan-material="${index}" aria-label="${material ? 'Выбрать другой материал' : 'Добавить материал'}"><span aria-hidden="true">&#xeadd;</span></button>`,
+    camera: cameraIndex => `<span class="camera-picture">${planImage(row.names ? planPortraits[cameraIndex] ?? '0d8b6.png' : '0d8b6.png')}</span>`,
+  });
+  return `<div class="plan-layout-preview layout-card" data-plan-preview="${index}" aria-label="${info.label}">${info.markup}<button class="plan-preview-key" type="button" aria-label="Выбрать компоновку: ${row.title}"></button></div>`;
+}
+
+function planAttachment(row, index) {
+  if (!row.material) return '';
+  const file = planMaterials[row.material.file];
+  return `<div class="plan-attachment"><span class="plan-pdf">${icon('e661')}</span><button type="button" data-plan-material="${index}" class="plan-attachment-link">${file.filename}</button><span class="plan-separator">${icon('e9ab')}</span><span class="plan-page-icon">${icon('e921')}</span><button type="button" data-plan-material="${index}" class="plan-attachment-link">Страница ${row.material.slide + 1}</button><button type="button" class="plan-attachment-remove" data-plan-remove="${index}" aria-label="Удалить материал"><img src="assets/plan/4f87a.svg" alt=""></button></div>`;
+}
+
+function renderPlan() {
+  if (!window.webinarLayouts) return;
+  byId('plan-list').innerHTML = planRows.map((row, index) => `<article class="plan-card${row.empty ? ' plan-card-empty' : ''}" data-plan-row="${index}">
+  <header class="plan-card-header"><span class="plan-number">${index + 1}</span><h3>${row.title}</h3><span class="plan-card-actions" aria-hidden="true"><img src="assets/plan/1a625.svg" alt="">${icon('e65c')}</span></header>
+  <div class="plan-card-body">
+    <div class="plan-card-main"><div class="plan-card-description">${row.description}</div>
+      <div class="plan-card-footer">${planAttachment(row, index)}
+        <div class="plan-chips"><span class="plan-chip"><img src="assets/plan/e19ef.svg" alt="">Выступающие</span><span class="plan-chip">${index < 2 || row.empty ? icon('eb5b') : '<img src="assets/plan/2ac76.svg" alt="">'}${row.duration}</span>${row.ad ? `<span class="plan-chip plan-chip-ad">${icon('e6a3')}Реклама</span>` : ''}</div>
+      </div>
+    </div>
+    <div class="plan-layout">${planPreview(row, index)}${row.names ? `<div class="plan-presenters"><span>На сцене:</span><span>${row.names}</span></div>` : ''}</div>
+  </div>
+</article>`).join('');
+  if (planMenuRow !== null) renderPlanLayoutMenu();
+}
+
+byId('plan-add-row').addEventListener('click', () => {
+  closePlanOverlays();
+  planRows.push(emptyPlanRow());
+  renderPlan();
+  byId('plan-list').lastElementChild?.scrollIntoView({ block: 'nearest' });
+});
+
+function positionPlanLayoutMenu() {
+  if (planMenuRow === null || planMenu.hidden) return;
+  const anchor = byId('plan-list').querySelector(`[data-plan-preview="${planMenuRow}"]`);
+  const desktop = byId('webinar-card').getBoundingClientRect();
+  const card = webinarCard.getBoundingClientRect();
+  const box = anchor.getBoundingClientRect();
+  const width = planMenu.offsetWidth;
+  const height = planMenu.offsetHeight;
+  const x = Math.max(card.left + 6, Math.min(box.right - width, card.right - width - 6));
+  const y = Math.max(desktop.top + 6, Math.min(box.top, desktop.bottom - height - 6));
+  planMenu.style.left = `${x - desktop.left}px`;
+  planMenu.style.top = `${y - desktop.top}px`;
+}
+
+function renderPlanLayoutMenu() {
+  const row = planRows[planMenuRow];
+  if (!row) return;
+  const presenterCount = (row.names ?? '').split(',').map(name => name.trim()).filter(Boolean).length;
+  const groups = window.webinarLayouts.sharedGroups().filter(group => presenterCount === 0 ||
+    (presenterCount > 1 ? group.ids.some(layout => layout.cameras > 1) : group.ids.every(layout => layout.cameras <= 1)));
+  planMenu.innerHTML = `<div class="plan-menu-heading"><div><h2>Шаблоны компоновок</h2><p>Заранее настройте расположение ведущих и материалов</p></div><button type="button" data-close-plan-menu aria-label="Закрыть"><img src="assets/plan/676e4.svg" alt=""></button></div>
+    <div class="plan-menu-tiles">${groups.map(group => `<section class="composition-group">${groups.length > 1 && group.label ? `<h3>${group.label}</h3>` : ''}<div class="composition-grid">${group.ids.map(layout => `<div class="composition-tile"><button type="button" class="layout-card" data-plan-choose="${layout.id}" aria-label="${layout.label}" aria-pressed="${row.layout === layout.id}">${layout.markup}</button>${layout.cameras ? `<button type="button" class="composition-edit" data-plan-edit="${layout.id}" aria-label="Редактировать: ${layout.label}">${icon('e660')}</button>` : ''}</div>`).join('')}</div></section>`).join('')}</div>`;
+  planMenu.hidden = false;
+  positionPlanLayoutMenu();
+}
+
+function closePlanLayoutMenu() { planMenu.hidden = true; planMenuRow = null; }
+function closePlanMaterialPanel() { materialPanel.hidden = true; materialRow = null; materialDraft = null; }
+function closePlanOverlays() { closePlanLayoutMenu(); closePlanMaterialPanel(); }
+
+function materialToolbar() {
+  return `<aside class="toolbar plan-material-toolbar"><button type="button" data-material-close aria-label="Закрыть"><img src="assets/a9caf.svg" alt=""></button><div class="toolbar-end"><span class="toolbar-date">16<small>чт</small></span><span class="toolbar-icon" aria-hidden="true">&#xe636;</span><span class="toolbar-icon" aria-hidden="true">&#xe65d;</span><span class="plan-help-icon"><img src="assets/d9537.svg" alt=""></span></div></aside>`;
+}
+
+function renderMaterialPanel() {
+  if (materialRow === null) return;
+  if (materialDraft === null) {
+    materialPanel.innerHTML = `<div class="plan-material-main"><header class="plan-material-header"><h2>Материалы</h2></header><div class="plan-material-gallery"><div class="plan-material-gallery-heading"><span class="plan-add">${icon('eadd')}</span><h3>Для всех</h3><small>Доступны всем во время трансляции</small></div><div class="plan-material-files">${planMaterials.map((file,i) => `<button type="button" class="plan-material-file" data-material-file="${i}">${planImage(file.cover)}<span class="plan-file-type">${icon('e6ff')}</span><span class="plan-file-title">${file.name}</span></button>`).join('')}</div></div></div>${materialToolbar()}`;
+  } else {
+    const { file, slide } = materialDraft;
+    const document = planMaterials[file];
+    materialPanel.innerHTML = `<div class="plan-material-main"><header class="plan-material-header"><h2>${document.filename}</h2><button type="button" class="plan-material-confirm" data-material-confirm>Выбрать</button></header><div class="plan-document"><div class="plan-document-preview"><div class="plan-document-page">${planImage(document.slides[slide], 'contain')}<span>${document.filename}</span></div></div><div class="plan-slide-list">${document.slides.map((src,i) => `<button type="button" class="plan-slide" data-material-slide="${i}" aria-pressed="${i === slide}" aria-label="Страница ${i + 1}">${planImage(src)}<span>${i + 1}</span></button>`).join('')}</div></div></div>${materialToolbar()}`;
+  }
+  materialPanel.hidden = false;
+}
+
+function openPlanMaterials(index) {
+  closePlanLayoutMenu();
+  materialRow = index;
+  materialDraft = null;
+  renderMaterialPanel();
+}
+
+byId('plan-list').addEventListener('click', event => {
+  const material = event.target.closest('[data-plan-material]');
+  if (material) { openPlanMaterials(Number(material.dataset.planMaterial)); return; }
+  const remove = event.target.closest('[data-plan-remove]');
+  if (remove) { planRows[Number(remove.dataset.planRemove)].material = null; renderPlan(); return; }
+  const preview = event.target.closest('[data-plan-preview]');
+  if (!preview) return;
+  const index = Number(preview.dataset.planPreview);
+  if (planMenuRow === index) closePlanLayoutMenu();
+  else { planMenuRow = index; renderPlanLayoutMenu(); }
+});
+
+planMenu.addEventListener('click', event => {
+  if (event.target.closest('[data-close-plan-menu]')) { closePlanLayoutMenu(); return; }
+  const edit = event.target.closest('[data-plan-edit]');
+  if (edit) {
+    const id = edit.dataset.planEdit;
+    window.webinarLayouts.editShared(id, () => {
+      if (planMenuRow !== null) planMenu.querySelector(`[data-plan-edit="${id}"]`)?.focus({ preventScroll: true });
+    });
+    return;
+  }
+  const choice = event.target.closest('[data-plan-choose]');
+  if (choice && planMenuRow !== null) {
+    planRows[planMenuRow].layout = choice.dataset.planChoose;
+    closePlanLayoutMenu();
+    renderPlan();
+  }
+});
+
+materialPanel.addEventListener('click', event => {
+  if (event.target.closest('[data-material-close]')) { closePlanMaterialPanel(); return; }
+  const file = event.target.closest('[data-material-file]');
+  if (file) { const index = Number(file.dataset.materialFile); materialDraft = { file: index, slide: planRows[materialRow].material?.file === index ? planRows[materialRow].material.slide : 0 }; renderMaterialPanel(); return; }
+  const slide = event.target.closest('[data-material-slide]');
+  if (slide && materialDraft) { materialDraft.slide = Number(slide.dataset.materialSlide); renderMaterialPanel(); materialPanel.querySelector('[data-material-slide][aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' }); return; }
+  if (event.target.closest('[data-material-confirm]') && materialDraft) {
+    planRows[materialRow].material = { ...materialDraft };
+    closePlanMaterialPanel();
+    renderPlan();
+  }
+});
+
+document.addEventListener('webinar-layouts-updated', () => { if (!byId('card-plan').hidden) renderPlan(); });
+document.addEventListener('click', event => {
+  if (planMenuRow !== null && !event.composedPath().some(node => node instanceof Element && node.matches('#plan-layout-menu, [data-plan-preview], #layout-editor'))) closePlanLayoutMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || byId('layout-editor').open) return;
+  if (!materialPanel.hidden) closePlanMaterialPanel();
+  else if (!planMenu.hidden) closePlanLayoutMenu();
+});
+byId('content').addEventListener('scroll', positionPlanLayoutMenu, { passive: true });
+window.addEventListener('resize', positionPlanLayoutMenu);
+document.querySelector('.system').addEventListener('change', event => { if (event.target.name === 'view' && event.target.value === 'broadcast') closePlanOverlays(); });
+
+  </script>
+  <script>
+(() => {
+  const scenarios = {
+    host: { label: 'Одна камера', cameras: 1 },
+    side: { label: 'Одна камера + показ материала', cameras: 1, material: true },
+    material: { label: 'Показ материала', cameras: 0, material: true },
+    group: { label: 'Несколько камер', cameras: 4 },
+    groupSide: { label: 'Несколько камер + показ материала', cameras: 4, material: true },
+  };
+  const groups = [
+    { key: 'single', ids: ['host', 'side', 'material'] },
+    { label: 'Несколько ведущих', key: 'multiple', ids: ['group', 'groupSide'] },
+  ];
+  const startGroups = [
+    { key: 'cameras', label: 'Только ведущие', ids: ['host', 'group'] },
+    { key: 'both', label: 'Ведущие + демонстрация', ids: ['side', 'groupSide'] },
+    { key: 'material', label: 'Только демонстрация', ids: ['material'] },
+  ];
+  const templates = [
+    { label: 'Камера рядом с материалом', kind: 'side', shape: 'rectangle', corner: 'tr', size: 23 },
+    { label: 'Прямоугольник поверх материала', kind: 'overlay', shape: 'rectangle', corner: 'br', size: 23 },
+    { label: 'Круг поверх материала', kind: 'overlay', shape: 'circle', corner: 'br', size: 18 },
+    { label: 'Поровну', kind: 'half', shape: 'rectangle', corner: 'tr', size: 50 },
+  ];
+  const shapes = { rectangle: 'Прямоугольник', square: 'Квадрат', circle: 'Круг' };
+  const resizeEdges = { left: 'слева', right: 'справа', top: 'сверху', bottom: 'снизу' };
+  const editor = byId('layout-editor');
+  const stage = byId('layout-stage');
+  const mockup = editor.closest('.desktop');
+  const options = byId('layout-options');
+  const grid = byId('layouts');
+  let selectedStartGroup = 'cameras';
+  let editingId;
+  let menu;
+  let history;
+  let step;
+  let gesture;
+  let cameraIndex = 0;
+  let skipClick = false;
+  let embedded = null;
+  let sharedEditorClose;
+  const embeddedSavedTemplates = new Map();
+  const activeCameraCount = () => embedded?.slots ?? scenarios[editingId].cameras;
+  const activeTemplateStore = () => embedded ? embeddedSavedTemplates : savedTemplates;
+
+  function templateFor(id, index) {
+    const template = templates[index];
+    return id === 'groupSide' && index === 0 ? { ...template, size: 20 } : template;
+  }
+
+  function defaults(id) {
+    return scenarios[id].material ? { ...templateFor(id, 0), template: 0 } : { kind: 'camera', shape: 'rectangle' };
+  }
+
+  const saved = Object.fromEntries(Object.keys(scenarios).map(id => [id, defaults(id)]));
+  const savedTemplates = new Map();
+
+  function art(id, config, editable = false, visuals) {
+    const { cameras: defaultCount, material } = scenarios[id];
+    const cameras = visuals?.slots ?? defaultCount;
+    const adjustable = editable && material && (config.kind !== 'half' || cameras > 1);
+    const cameraBase = editable ? '<img class="panel-art-base" src="assets/0d8b6.png" alt="" draggable="false">' : '';
+    const cameraImage = '<span class="camera-picture">' + cameraBase + '<img src="assets/55be3.png" alt="" draggable="false"></span>';
+    const materialImage = visuals?.material ?? '<img src="assets/c9824.png" alt="" draggable="false">';
+    const windows = Array.from({ length: cameras }, (_, index) =>
+      editable
+        ? '<button type="button" class="camera-window" data-camera="' + index + '" aria-label="Форма камеры ' + (index + 1) + '">' + cameraImage + '</button>'
+        : '<span class="camera-window' + (visuals?.screenShare && index === 0 ? ' screen-share-window' : '') + (index >= (visuals?.compactFrom ?? Infinity) ? ' camera-compact' : '') + '">' + (visuals ? visuals.camera(index) : cameraImage) + '</span>'
+    ).join('');
+    const kind = !cameras ? 'material' : config.kind;
+    return '<div class="composition-art" data-kind="' + kind + '" data-count="' + cameras + '" data-shape="' + config.shape +
+      '" data-corner="' + (config.corner ?? 'tr') + '"' + (['top', 'bottom'].includes(config.corner) ? ' data-row="' + config.corner + '"' : '') + (kind === 'half' || (kind === 'side' && config.size === 50) ? ' data-even' : '') + ' style="--camera-request:' + (config.size ?? 23) + 'cqw' +
+      (visuals?.slots ? ';--overflow-slots:' + cameras : '') + '"><div class="composition-panels">' +
+      (material ? '<div class="material-slot"><div class="material-window">' + materialImage + '</div></div>' : '') +
+      (cameras ? '<div class="camera-windows">' + windows +
+        (adjustable ? Object.entries(resizeEdges).map(([edge, label]) =>
+          '<button class="camera-resize" type="button" data-resize="' + edge + '" aria-label="Изменить размер камеры ' + label + '"></button>'
+        ).join('') : '') +
+        '</div>' : '') + '</div></div>';
+  }
+
+  function renderCards(focusId, focusEdit) {
+    grid.innerHTML = startGroups.map(({ key, label, ids }) => {
+      const checked = selectedStartGroup === key;
+      return '<section class="start-layout-group" data-start-group="' + key + '" data-selected="' + checked + '" aria-label="' + label + '">' +
+        '<label class="start-layout-heading"><input type="radio" name="startLayout" value="' + key + '"' + (checked ? ' checked' : '') + '><span>' + label + '</span></label>' +
+        '<div class="composition-grid">' + ids.map(id => {
+        const { label: title, cameras } = scenarios[id];
+        return '<div class="composition-tile"><button type="button" class="layout-card" data-select="' + id +
+          '" aria-label="Выбрать стартовый сценарий: ' + label + ' — ' + title + '" aria-pressed="' + checked + '">' + art(id, saved[id]) + '</button>' +
+          (cameras ? '<button type="button" class="composition-edit" data-edit="' + id + '" aria-label="Редактировать: ' + title + '">' + icon('e660') + '</button>' : '') +
+          '</div>';
+        }).join('') + '</div></section>';
+    }).join('');
+    if (focusId) grid.querySelector('[' + (focusEdit ? 'data-edit' : 'data-select') + '="' + focusId + '"]')?.focus();
+  }
+
+  function openEditor(id, onClose) {
+    sharedEditorClose = onClose;
+    editingId = id;
+    history = [saved[id]];
+    step = 0;
+    menu = '';
+    renderEditor();
+    positionEditor();
+    editor.showModal();
+  }
+
+  function positionEditor() {
+    if (embedded) return;
+    const { left, top, width, height } = mockup.getBoundingClientRect();
+    editor.style.setProperty('--editor-x', left + width / 2 + 'px');
+    editor.style.setProperty('--editor-y', top + height / 2 + 'px');
+    editor.style.setProperty('--editor-width', Math.max(0, width - 20) + 'px');
+    editor.style.setProperty('--editor-height', Math.max(0, height - 20) + 'px');
+    if (editor.open && menu === 'shape') positionShapeMenu(stage.querySelector('.camera-selected'));
+    if (editor.open && menu === 'templates') positionTemplateMenu();
+  }
+
+  new ResizeObserver(positionEditor).observe(mockup);
+  window.addEventListener('scroll', positionEditor, { passive: true });
+  window.addEventListener('resize', positionEditor);
+
+  function update(next) {
+    if (JSON.stringify(history[step]) !== JSON.stringify(next)) {
+      history.splice(step + 1, Infinity, next);
+      step += 1;
+    }
+    renderEditor();
+  }
+
+  function renderEditor() {
+    const config = history[step];
+    const canUseTemplates = scenarios[editingId].material && (!embedded || activeCameraCount() > 0);
+    const templatesButton = editor.querySelector('[data-command=templates]');
+    templatesButton.disabled = !canUseTemplates;
+    templatesButton.textContent = canUseTemplates ? 'Шаблон' : 'Компоновка';
+    editor.querySelector('.editor-template-arrows').hidden = !canUseTemplates;
+    editor.querySelector('[data-command=undo]').disabled = step === 0;
+    editor.querySelector('[data-command=redo]').disabled = step === history.length - 1;
+    editor.querySelector('[data-command=reset]').disabled = !activeCameraCount() || JSON.stringify(config) === JSON.stringify(defaults(editingId));
+    stage.innerHTML = art(editingId, config, true, embedded ? { slots: activeCameraCount() } : undefined);
+    if (embedded) {
+      const artNode = stage.firstElementChild;
+      const count = Math.max(1, activeCameraCount());
+      artNode.style.setProperty('--embedded-count', count);
+      artNode.style.setProperty('--embedded-columns', Math.min(count, embedded.columns));
+    }
+    options.hidden = !menu;
+    options.removeAttribute('style');
+    options.dataset.menu = menu;
+    editor.querySelector('[data-command=templates]').setAttribute('aria-expanded', String(menu === 'templates'));
+    if (menu === 'templates') {
+      options.innerHTML = '<div class="template-heading"><h3>Шаблон</h3><button type="button" data-command="dismiss" aria-label="Закрыть шаблоны"><img src="assets/a9caf.svg" alt=""></button></div><div class="composition-grid">' + templates.map((template, index) =>
+        '<button type="button" class="layout-card" data-template="' + index + '" aria-label="' + template.label +
+        '" aria-pressed="' + (config.template === index) + '">' + art(editingId, templateFor(editingId, index)) + '</button>'
+      ).join('') + '</div>';
+      positionTemplateMenu();
+    } else if (menu === 'shape') {
+      const camera = stage.querySelector('[data-camera="' + cameraIndex + '"]');
+      camera.classList.add('camera-selected');
+      camera.setAttribute('aria-expanded', 'true');
+      options.innerHTML = '<div class="shape-toolbar" role="group" aria-label="Форма камеры">' +
+        '<button type="button" data-command="dismiss" aria-label="Закрыть выбор формы"><img src="assets/layout-arrow.svg" alt=""></button>' +
+        ['rectangle', 'circle', 'square'].map(value =>
+          '<button type="button" data-shape-choice="' + value + '" aria-label="' + shapes[value] +
+          '" aria-pressed="' + (config.shape === value) + '"><span class="shape-sample" aria-hidden="true"></span></button>'
+        ).join('') + '</div>';
+      positionShapeMenu(camera);
+    }
+  }
+
+  function positionTemplateMenu() {
+    const dialogBox = editor.getBoundingClientRect();
+    const buttonBox = editor.querySelector('[data-command=templates]').getBoundingClientRect();
+    const inlineContent = embedded && editor.closest('.broadcast-settings-inline')
+      ? editor.closest('.broadcast-settings-content') : null;
+    const bounds = (inlineContent || (embedded ? editor.closest('.broadcast-settings') : mockup)).getBoundingClientRect();
+    if (inlineContent) options.style.maxHeight = Math.max(0, bounds.height - 12) + 'px';
+    const menuBox = options.getBoundingClientRect();
+    const headingBox = options.querySelector('.template-heading h3').getBoundingClientRect();
+    const width = options.offsetWidth;
+    // Align the menu heading with the trigger text, not the menu's center.
+    const minLeft = Math.max(bounds.left, 0) + 6;
+    const maxLeft = Math.min(bounds.right, window.innerWidth) - width - 6;
+    const desiredLeft = buttonBox.left - (headingBox.left - menuBox.left);
+    const left = maxLeft >= minLeft
+      ? Math.max(minLeft, Math.min(desiredLeft, maxLeft))
+      : Math.max(bounds.left, Math.min(desiredLeft, bounds.right - width));
+    options.style.left = left - dialogBox.left + 'px';
+    const buttonTextCenterY = buttonBox.top + buttonBox.height / 2 + 1;
+    const headingCenterOffset = headingBox.top - menuBox.top + headingBox.height / 2;
+    const desiredTop = buttonTextCenterY - headingCenterOffset;
+    const top = inlineContent ? Math.max(bounds.top + 6, Math.min(desiredTop, bounds.bottom - options.offsetHeight - 6)) : desiredTop;
+    options.style.top = top - dialogBox.top + 'px';
+  }
+
+  function positionShapeMenu(camera) {
+    const dialogBox = editor.getBoundingClientRect();
+    const box = camera.getBoundingClientRect();
+    const width = options.offsetWidth;
+    const left = Math.max(10, Math.min(box.left - dialogBox.left, editor.clientWidth - width - 10));
+    options.style.left = left + 'px';
+    options.style.top = Math.max(4, box.top - dialogBox.top - options.offsetHeight - 8) + 'px';
+  }
+
+  function chooseTemplate(index) {
+    menu = '';
+    const draft = history.slice(0, step + 1).findLast(config => config.template === index);
+    const previous = activeTemplateStore().get(editingId)?.get(index);
+    const { cameraOverrides } = history[step];
+    const next = draft ?? previous ?? {
+      ...templateFor(editingId, index),
+      template: index,
+      ...(cameraOverrides && { ...cameraOverrides, cameraOverrides }),
+    };
+    const normalized = embedded && index === 3 && ['top', 'bottom'].includes(next.corner) ? { ...next, corner: 'tr' } : next;
+    if (JSON.stringify(history[step]) === JSON.stringify(normalized)) renderEditor();
+    else update(normalized);
+  }
+
+  function customizeCamera(config, property, value) {
+    if (config[property] === value) return config;
+    return {
+      ...config,
+      [property]: value,
+      cameraOverrides: { ...config.cameraOverrides, [property]: value },
+    };
+  }
+
+  function selectStartGroup(key) {
+    selectedStartGroup = key;
+    grid.querySelectorAll('[data-start-group]').forEach(item => {
+      const checked = item.dataset.startGroup === selectedStartGroup;
+      item.dataset.selected = checked;
+      item.querySelector('input[name="startLayout"]').checked = checked;
+      item.querySelectorAll('[data-select]').forEach(tile => tile.setAttribute('aria-pressed', checked));
+    });
+  }
+
+  grid.addEventListener('change', event => {
+    if (event.target.matches('input[name="startLayout"]')) selectStartGroup(event.target.value);
+  });
+
+  grid.addEventListener('click', event => {
+    const edit = event.target.closest('[data-edit]');
+    if (edit) {
+      openEditor(edit.dataset.edit);
+      return;
+    }
+    const group = event.target.closest('[data-start-group]');
+    if (!group || event.target.closest('.start-layout-heading')) return;
+    selectStartGroup(group.dataset.startGroup);
+  });
+
+  editor.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) {
+      if (menu && !options.contains(event.target)) dismissMenu();
+      return;
+    }
+    if (skipClick && (button.hasAttribute('data-camera') || button.hasAttribute('data-resize'))) {
+      skipClick = false;
+      return;
+    }
+    const config = history[step];
+    const { command, template, shapeChoice, camera } = button.dataset;
+    if (command === 'close') editor.close();
+    if (command === 'apply') {
+      saved[editingId] = { ...config };
+      if (scenarios[editingId].material) {
+        const configs = savedTemplates.get(editingId) ?? new Map();
+        for (const draft of history.slice(0, step + 1)) configs.set(draft.template, draft);
+        savedTemplates.set(editingId, configs);
+      }
+      editor.close();
+    }
+    if (command === 'previous' || command === 'next') {
+      const direction = command === 'next' ? 1 : -1;
+      chooseTemplate((config.template + direction + templates.length) % templates.length);
+    }
+    if (command === 'templates' || camera !== undefined) {
+      const target = command ? 'templates' : 'shape';
+      const sameCamera = camera === undefined || Number(camera) === cameraIndex;
+      menu = menu === target && sameCamera ? '' : target;
+      if (camera !== undefined) cameraIndex = Number(camera);
+      renderEditor();
+      if (menu) options.querySelector('button')?.focus();
+      else if (camera !== undefined) stage.querySelector('[data-camera="' + cameraIndex + '"]').focus();
+    }
+    if (command === 'dismiss') dismissMenu();
+    if (command === 'undo' || command === 'redo') {
+      step += command === 'undo' ? -1 : 1;
+      renderEditor();
+    }
+    if (command === 'reset') update(defaults(editingId));
+    if (template !== undefined) chooseTemplate(Number(template));
+    if (shapeChoice) {
+      menu = '';
+      update(customizeCamera(config, 'shape', shapeChoice));
+      stage.querySelector('[data-camera="' + cameraIndex + '"]').focus();
+    }
+  });
+
+  function dismissMenu() {
+    const wasShape = menu === 'shape';
+    menu = '';
+    renderEditor();
+    (wasShape ? stage.querySelector('[data-camera="' + cameraIndex + '"]') :
+      editor.querySelector('[data-command=templates]')).focus();
+  }
+
+  editor.addEventListener('cancel', event => {
+    if (!menu) return;
+    event.preventDefault();
+    dismissMenu();
+  });
+
+  function maxCameraSize(config, bounds) {
+    const count = activeCameraCount();
+    if (count === 1) return 50;
+    if (embedded && ['top', 'bottom'].includes(config.corner)) return Math.min(50, 100 / count);
+    const side = config.kind === 'side';
+    const gap = 4 * (count - 1);
+    const inset = gap + (side ? 1 : config.kind === 'overlay' ? 8 : 0);
+    const available = (bounds.height - inset) / count;
+    const laneWidth = config.kind === 'half' ? (bounds.width - 4) / 2 : bounds.width;
+    const maxWidth = Math.min(laneWidth, available * 16 / 9);
+    return Math.min(50, Math.floor(maxWidth / bounds.width * 10000) / 100);
+  }
+
+  function resizeCamera(config, bounds, delta) {
+    const maximum = maxCameraSize(config, bounds);
+    const minimumRequest = embedded ? 144 / Math.max(1, embedded.sceneWidth) * 100 : editingId === 'groupSide'
+      ? Math.min(144 / bounds.width * 100, templateFor(editingId, 0).size)
+      : 144 / bounds.width * 100;
+    const minimum = Math.min(maximum, minimumRequest);
+    const initial = Math.max(minimum, Math.min(maximum, config.size));
+    const size = Math.max(minimum, Math.min(maximum, initial + delta));
+    return { size, next: size === initial ? config : customizeCamera(config, 'size', size) };
+  }
+
+  stage.addEventListener('keydown', event => {
+    const edge = event.target.dataset.resize;
+    if (!edge || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const increase = { left: 'ArrowLeft', right: 'ArrowRight', top: 'ArrowUp', bottom: 'ArrowDown' };
+    const config = history[step];
+    const bounds = stage.firstElementChild.getBoundingClientRect();
+    const { next } = resizeCamera(config, bounds, event.key === increase[edge] ? 1 : -1);
+    if (next === config) return;
+    update(next);
+    stage.querySelector('[data-resize="' + edge + '"]').focus();
+  });
+
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || !scenarios[editingId].material) return;
+    const target = event.target.closest('[data-camera],[data-resize]');
+    if (!target) return;
+    skipClick = false;
+    gesture = {
+      pointer: event.pointerId, x: event.clientX, y: event.clientY,
+      edge: target.dataset.resize,
+      config: history[step],
+      bounds: stage.firstElementChild.getBoundingClientRect(),
+      cameraBox: stage.querySelector('.camera-windows').getBoundingClientRect(),
+    };
+    target.setPointerCapture(event.pointerId);
+  });
+
+  stage.addEventListener('pointermove', event => {
+    if (gesture?.pointer !== event.pointerId) return;
+    const { bounds, config, edge, x, y, cameraBox } = gesture;
+    const dx = event.clientX - x;
+    const dy = event.clientY - y;
+    if (!gesture.next && Math.hypot(dx, dy) < 5) return;
+    const art = stage.firstElementChild;
+    if (menu) {
+      menu = '';
+      options.hidden = true;
+      stage.querySelector('.camera-selected')?.classList.remove('camera-selected');
+    }
+    if (edge) {
+      const horizontal = edge === 'left' || edge === 'right';
+      const movement = horizontal ? dx : dy * cameraBox.width / cameraBox.height;
+      const direction = edge === 'left' || edge === 'top' ? -1 : 1;
+      const shapeFactor = config.shape === 'rectangle' ? 1 : 9 / 16;
+      const delta = Math.round(direction * movement / bounds.width * 100 / shapeFactor);
+      const { size, next } = resizeCamera(config, bounds, delta);
+      gesture.next = next;
+      art.style.setProperty('--camera-request', size + 'cqw');
+      art.toggleAttribute('data-even', config.kind === 'side' && size === 50);
+      return;
+    }
+
+    const left = Math.max(0, Math.min(bounds.width - cameraBox.width, cameraBox.left - bounds.left + dx));
+    const top = Math.max(0, Math.min(bounds.height - cameraBox.height, cameraBox.top - bounds.top + dy));
+    const horizontalCenter = embedded && ['top', 'bottom'].includes(config.corner) ? event.clientX - bounds.left : left + cameraBox.width / 2;
+    const upper = top + cameraBox.height / 2 < bounds.height / 2;
+    const corner = embedded && activeCameraCount() > 1 && config.kind !== 'half' && horizontalCenter > bounds.width * .3 && horizontalCenter < bounds.width * .7
+      ? (upper ? 'top' : 'bottom') : (upper ? 't' : 'b') + (horizontalCenter < bounds.width / 2 ? 'l' : 'r');
+    gesture.next = customizeCamera(config, 'corner', corner);
+    art.dataset.corner = corner;
+    art.style.setProperty('--drag-left', left + 'px');
+    art.style.setProperty('--drag-top', top + 'px');
+    art.setAttribute('data-dragging', '');
+  });
+
+  stage.addEventListener('pointerup', event => {
+    if (gesture?.pointer !== event.pointerId) return;
+    if (gesture.next) {
+      skipClick = true;
+      setTimeout(() => { skipClick = false; }, 0);
+      update(gesture.next);
+    }
+    gesture = null;
+  });
+  stage.addEventListener('pointercancel', () => {
+    gesture = null;
+    renderEditor();
+  });
+
+  editor.addEventListener('close', () => {
+    const id = editingId;
+    const onClose = sharedEditorClose;
+    sharedEditorClose = undefined;
+    gesture = null;
+    skipClick = false;
+    renderCards(onClose ? undefined : id, true);
+    document.dispatchEvent(new CustomEvent('webinar-layouts-updated', { detail: { id } }));
+    onClose?.();
+  });
+
+  window.webinarLayouts = Object.freeze({
+    beginEmbedded(container, id, config, details) {
+      embedded = details;
+      editingId = id;
+      history = [{ ...config }];
+      step = 0;
+      menu = '';
+      gesture = null;
+      cameraIndex = 0;
+      editor.classList.add('embedded-layout-editor');
+      container.append(editor);
+      editor.setAttribute('open', '');
+      renderEditor();
+    },
+    embeddedConfig() { return embedded ? { ...history[step] } : null; },
+    moveEmbedded(container) {
+      if (!embedded) return;
+      container.append(editor);
+      renderEditor();
+    },
+    endEmbedded(commit = false) {
+      if (!embedded) return;
+      if (commit && scenarios[editingId].material) {
+        const configs = embeddedSavedTemplates.get(editingId) ?? new Map();
+        for (const draft of history.slice(0, step + 1)) configs.set(draft.template, draft);
+        embeddedSavedTemplates.set(editingId, configs);
+      }
+      editor.removeAttribute('open');
+      editor.classList.remove('embedded-layout-editor');
+      options.hidden = true;
+      mockup.append(editor);
+      embedded = null;
+      menu = '';
+      gesture = null;
+    },
+    dismissEmbeddedMenu() { if (embedded && menu) { dismissMenu(); return true; } return false; },
+    preview(id) {
+      return { label: scenarios[id].label, markup: art(id, defaults(id)) };
+    },
+    sharedGroups() {
+      return groups.map(group => ({ label: group.label, ids: group.ids.map(id => ({ id, ...scenarios[id], markup: art(id, saved[id]) })) }));
+    },
+    sharedPreview(id, visuals) {
+      return { ...scenarios[id], markup: art(id, saved[id], false, visuals) };
+    },
+    editShared(id, onClose) { if (scenarios[id]?.cameras) openEditor(id, onClose); },
+    draw(id, { template, shape, corner, size, ...visuals }) {
+      const config = scenarios[id].material && scenarios[id].cameras
+        ? templateFor(id, template) : defaults(id);
+      return art(id, { ...config, shape, corner: corner ?? config.corner, size: size ?? config.size }, false, visuals);
+    },
+  });
+
+  renderCards();
+})();
+
+  </script>
+  <script>
+(() => {
+  const card = byId('webinar-card');
+  const screen = byId('webinar-broadcast');
+  const controls = byId('broadcast-controls');
+  const stage = byId('broadcast-stage');
+  const share = byId('broadcast-share');
+  const slides = byId('broadcast-slides');
+  const settingsButton = byId('broadcast-settings-button');
+  const settingsPanel = byId('broadcast-settings');
+  const settingsLayouts = byId('broadcast-settings-layouts');
+  const positionField = byId('broadcast-position-options');
+  const positionSelect = controls.elements.position;
+  const corners = Array.from(positionSelect.options, option => [option.value, option.text]);
+  let selectedCorner = positionSelect.value;
+  const presenters = [
+    { name: 'Вы', files: ['14129.png', 'e466a.png', 'd02ca.png'] },
+    { name: 'Александр Григорьев', files: ['e6bfa.png'] },
+    { name: 'Светлана Синицина', files: ['5e82d.png'] },
+    { name: 'Ксения Макарова', files: ['6114f.png'] },
+    { name: 'Елена Соколова', sprite: 0 },
+    { name: 'Дмитрий Волков', sprite: 1 },
+    { name: 'Анна Ким', sprite: 2 },
+    { name: 'Илья Морозов', sprite: 3 },
+    { name: 'Амина Каримова', sprite: 4 },
+    { name: 'Роман Лебедев', sprite: 5 },
+    { name: 'Мария Воронцова', sprite: 6 },
+    { name: 'Тимур Ахметов', sprite: 7 },
+  ];
+  const templateShapes = ['rectangle', 'rectangle', 'circle', 'rectangle'];
+  let customCameraSize;
+  let settingsInitialConfig;
+
+  function sceneState() {
+    const selected = controls.elements.scene.value;
+    const screenShare = controls.elements.screenShare.checked;
+    const cameraCount = selected === 'material' ? 0 : Number(controls.elements.count.value);
+    return { selected, screenShare, cameraCount, count: cameraCount + Number(screenShare),
+      scene: selected === 'material' && screenShare ? 'both' : selected };
+  }
+
+  function renderSettingsLayouts() {
+    window.webinarLayouts.endEmbedded();
+    const { scene, count } = sceneState();
+    const art = stage.querySelector('.composition-art');
+    if (!art) return;
+    const id = scene === 'material' ? 'material' : scene === 'both'
+      ? (count > 1 ? 'groupSide' : 'side') : (count > 1 ? 'group' : 'host');
+    const template = Number(controls.elements.template.value);
+    // Use the same representative previews as the webinar card, not the live participant count.
+    const slots = count > 1 ? 4 : count;
+    const config = { kind: art.dataset.kind, shape: art.dataset.shape,
+      ...(scene === 'both' && { template, corner: positionSelect.value, size: parseFloat(art.style.getPropertyValue('--camera-request')) }) };
+    settingsInitialConfig = { ...config };
+    window.webinarLayouts.beginEmbedded(settingsEditorContainer(), id, config, {
+      slots,
+      columns: scene === 'cameras' && slots > 1 ? 2 : 1,
+      sceneWidth: art.clientWidth,
+    });
+  }
+
+  function settingsEditorContainer() {
+    const inline = controls.elements.settingsVariant.value === 'inline';
+    settingsPanel.classList.toggle('broadcast-settings-inline', inline);
+    settingsLayouts.closest('.broadcast-settings-layouts').hidden = inline;
+    const preview = byId('broadcast-settings-preview');
+    preview.querySelector('.video-preview').hidden = inline;
+    return inline ? preview.querySelector('.video') : settingsLayouts;
+  }
+
+  function openSettings() {
+    settingsPanel.hidden = false;
+    settingsButton.setAttribute('aria-expanded', 'true');
+    const preview = byId('broadcast-settings-preview');
+    if (!preview.firstElementChild) preview.append(card.querySelector('.preview-panel').cloneNode(true));
+    byId('broadcast-settings-variant-options').hidden = false;
+    renderSettingsLayouts();
+    settingsPanel.querySelector('.broadcast-settings-content').scrollTop = 0;
+  }
+
+  function closeSettings(restoreFocus = true, commit = false) {
+    window.webinarLayouts.endEmbedded(commit);
+    settingsPanel.hidden = true;
+    byId('broadcast-settings-variant-options').hidden = true;
+    settingsButton.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) settingsButton.focus({ preventScroll: true });
+  }
+
+  settingsButton.addEventListener('click', () => {
+    if (settingsPanel.hidden) openSettings();
+    else closeSettings();
+  });
+  byId('broadcast-settings-apply').addEventListener('click', () => {
+    const config = window.webinarLayouts.embeddedConfig();
+    if (config) {
+      controls.elements.shape.value = config.shape;
+      if (Number.isFinite(config.template)) {
+        controls.elements.template.value = String(config.template);
+        selectedCorner = config.corner ?? 'tr';
+        if (config.size !== settingsInitialConfig?.size || config.template !== settingsInitialConfig?.template) {
+          customCameraSize = config.size;
+          const size = controls.elements.cameraSize;
+          if (!size.querySelector('[value="custom"]')) size.add(new Option('Настроенный', 'custom'));
+          size.value = 'custom';
+        }
+      }
+    }
+    closeSettings(true, true);
+    render();
+  });
+  byId('broadcast-settings-close').addEventListener('click', () => closeSettings());
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !settingsPanel.hidden) {
+      event.preventDefault();
+      if (window.webinarLayouts.dismissEmbeddedMenu()) return;
+      closeSettings();
+    }
+  });
+
+  function cameraVisual(index) {
+    const { name, files, sprite } = presenters[index];
+    const picture = files
+      ? files.map(file => '<img src="assets/broadcast/' + file + '" alt="" draggable="false">').join('')
+      : '<span class="camera-sprite" aria-hidden="true" style="--sprite-col:' + sprite % 2 +
+        ';--sprite-row:' + Math.floor(sprite / 2) + '"></span>';
+    return '<span class="camera-picture">' + picture + '</span><span class="broadcast-name" title="' + name + '"><span class="broadcast-name-text">' + name +
+      '</span><span class="broadcast-speaking" role="img" aria-label="Говорит"></span></span>';
+  }
+
+  function screenShareVisual() {
+    return '<span class="camera-picture broadcast-screen-picture" role="img" aria-label="Демонстрация рабочего стола">' +
+      '<span class="screen-share-desktop"><span class="screen-share-browser"><i></i><i></i><i></i><span></span></span>' +
+      '<span class="screen-share-page"><span class="screen-share-sidebar"><i></i><i></i><i></i><i></i></span>' +
+      '<span class="screen-share-document"><strong>План вебинара</strong><span></span><span></span><span></span>' +
+      '<span class="screen-share-chart"><i></i><i></i><i></i><i></i><i></i></span><span></span></span></span></span></span>' +
+      '<span class="broadcast-name" title="Показ экрана"><span class="broadcast-name-text">Показ экрана</span></span>';
+  }
+
+  function overflowAvatars(first, count) {
+    const remaining = count - first;
+    const visible = Math.min(3, remaining);
+    return '<span class="broadcast-avatar-group">' +
+      Array.from({ length: visible }, (_, offset) => {
+        const index = first + offset;
+        const hidden = offset === visible - 1 ? remaining - visible + 1 : 0;
+        return '<span class="broadcast-avatar" title="' + presenters[index].name + '">' +
+          cameraVisual(index) + (hidden ? overflowBadge(hidden) : '') + '</span>';
+      }).join('') + '</span>';
+  }
+
+  function overflowBadge(count) {
+    return '<span class="broadcast-overflow-badge" aria-label="Ещё ' + count + ' камер">+' + count + '</span>';
+  }
+
+  function positionOverlay() {
+    if (stage.classList.contains('broadcast-camera-row')) return;
+    const overlay = stage.querySelector('[data-kind="overlay"] .camera-windows');
+    if (!overlay) return;
+    const art = overlay.closest('.composition-art');
+    const presentation = art.querySelector('.material-window').getBoundingClientRect();
+    const area = art.querySelector('.composition-panels').getBoundingClientRect();
+    const corner = art.dataset.corner;
+    overlay.style.left = '';
+    overlay.style.right = '';
+    overlay.style.top = '';
+    overlay.style.bottom = '';
+    const camera = overlay.getBoundingClientRect();
+    const css = getComputedStyle(overlay);
+    const marginLeft = parseFloat(css.marginLeft) || 0;
+    const marginRight = parseFloat(css.marginRight) || 0;
+    const marginTop = parseFloat(css.marginTop) || 0;
+    const desiredLeft = corner.endsWith('r')
+      ? presentation.right - camera.width - marginRight
+      : presentation.left + marginLeft;
+    const left = Math.max(area.left, Math.min(desiredLeft, area.right - camera.width));
+    overlay.style.left = left - area.left - marginLeft + 'px';
+    overlay.style.right = 'auto';
+
+    // Keep the existing top/bottom position when it already overlaps the slide.
+    // If letterboxing separates the camera entirely from the slide, anchor it to the slide vertically as well.
+    if (camera.bottom <= presentation.top || camera.top >= presentation.bottom) {
+      const desiredTop = corner.startsWith('t') ? presentation.top + marginTop : presentation.bottom - camera.height;
+      const top = Math.max(area.top, Math.min(desiredTop, area.bottom - camera.height));
+      overlay.style.top = top - area.top - marginTop + 'px';
+      overlay.style.bottom = 'auto';
+    }
+  }
+
+  function positionSlides() {
+    if (screen.hidden || slides.hidden) return;
+    const presentation = stage.querySelector('.material-window').getBoundingClientRect();
+    const area = stage.getBoundingClientRect();
+    const bottomRow = stage.classList.contains('broadcast-row-bottom');
+    const row = bottomRow ? stage.querySelector('.camera-windows').getBoundingClientRect() : null;
+    const topRow = stage.classList.contains('broadcast-camera-row') && !bottomRow;
+    slides.style.bottom = row ? area.bottom - row.top + 6 + 'px'
+      : topRow ? area.bottom - presentation.bottom - slides.offsetHeight - 4 + 'px' : '';
+    const overlay = stage.querySelector('[data-kind="overlay"] .camera-windows');
+    const camera = overlay?.getBoundingClientRect();
+    const overlayOnRight = camera && overlay.closest('.composition-art').dataset.corner.endsWith('r');
+    const cameraAtBottom = camera && camera.bottom > area.bottom - slides.offsetHeight - 6;
+    if (overlayOnRight && cameraAtBottom) {
+      slides.style.left = presentation.left - area.left + 'px';
+      slides.style.right = 'auto';
+      slides.style.width = Math.max(0, Math.min(358, camera.left - presentation.left - 8)) + 'px';
+    } else {
+      slides.style.left = 'auto';
+      slides.style.right = area.right - presentation.right + 'px';
+      slides.style.width = Math.min(358, presentation.width) + 'px';
+    }
+  }
+
+  let capacityKey;
+  function sceneCapacity(scene, count, row, draft = {}) {
+    if (count <= 1 || scene === 'material') return {};
+    const css = getComputedStyle(stage);
+    const height = stage.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+    const width = stage.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    if (draft.halfGrid ?? stage.classList.contains('broadcast-half-grid')) {
+      const halfWidth = Math.min((width - 4) / 2, height * 16 / 9);
+      const minimum = Math.max(1, Math.min(144, halfWidth, height));
+      const maxColumns = Math.max(1, Math.floor((halfWidth + 4) / (minimum + 4)));
+      const maxRows = Math.max(1, Math.floor((height + 4) / (minimum + 4)));
+      const slots = Math.min(count, maxColumns * maxRows);
+      let columns = 1;
+      let bestDiameter = 0;
+      for (let candidate = 1; candidate <= Math.min(slots, maxColumns); candidate++) {
+        const rows = Math.ceil(slots / candidate);
+        const diameter = Math.min((halfWidth - 4 * (candidate - 1)) / candidate, (height - 4 * (rows - 1)) / rows);
+        if (diameter > bestDiameter) {
+          bestDiameter = diameter;
+          columns = candidate;
+        }
+      }
+      return { slots, columns };
+    }
+    if (row) {
+      const stripHeight = Math.min(parseFloat(css.getPropertyValue('--camera-strip-request')), height * 0.24);
+      const ratio = (draft.shape ?? controls.elements.shape.value) === 'rectangle' ? 16 / 9 : 1;
+      const gap = 4;
+      const cameraWidth = stripHeight * ratio;
+      const fullCapacity = Math.floor((width + gap) / (cameraWidth + gap));
+      if (fullCapacity >= count) return count === 4 ? {} : { slots: count };
+      const avatarWidth = Math.min(width * 0.09, stripHeight / 2);
+      const avatarGroupWidth = 3 * (avatarWidth + gap) + 8;
+      const full = Math.max(1, Math.floor((width + gap - avatarGroupWidth) / (cameraWidth + gap)));
+      return { slots: Math.min(count, full + 3), compactFrom: full };
+    }
+    if (scene === 'cameras') {
+      const columns = Math.max(2, Math.min(4, Math.ceil(Math.sqrt(count)), Math.floor((width + 4) / 128)));
+      const rows = Math.max(1, Math.floor((height + 4) / 76));
+      if (count === 4 && columns * rows >= count) return {};
+      return { slots: Math.min(count, columns * rows), columns };
+    }
+    const slots = Math.min(count, Math.max(2, Math.floor((height - 8 + 4) / 80)));
+    return count === 4 && slots === count ? {} : { slots };
+  }
+
+  new ResizeObserver(() => {
+    if (screen.hidden) return;
+    const row = stage.classList.contains('broadcast-camera-row');
+    const { scene, count } = sceneState();
+    const current = sceneCapacity(scene, count, row);
+    if (JSON.stringify(current) !== capacityKey) render();
+    else { positionOverlay(); positionSlides(); }
+  }).observe(stage);
+
+  function render() {
+    const settings = new FormData(controls);
+    const { selected, scene, count, screenShare, cameraCount } = sceneState();
+    const multiple = count > 1;
+    const id = scene === 'material' ? 'material' : scene === 'both'
+      ? (multiple ? 'groupSide' : 'side') : (multiple ? 'group' : 'host');
+    const template = Number(controls.elements.template.value);
+    const half = template === 3;
+    positionField.hidden = scene !== 'both';
+    const canUseRow = scene === 'both' && multiple && !half;
+    if (!positionField.hidden) {
+      const sides = [['tl', 'Слева'], ['tr', 'Справа']];
+      const choices = half ? sides :
+        canUseRow ? [...sides, ['top', 'Сверху'], ['bottom', 'Снизу']] : corners;
+      if (choices.some(([value, label], index) =>
+        positionSelect.options[index]?.value !== value || positionSelect.options[index]?.text !== label
+      ) || positionSelect.options.length !== choices.length) {
+        positionSelect.replaceChildren(...choices.map(([value, label]) => new Option(label, value)));
+      }
+      const side = selectedCorner === 'top' || selectedCorner === 'bottom' ? 'tr' : selectedCorner;
+      const rowSelected = canUseRow && ['top', 'bottom'].includes(selectedCorner);
+      positionSelect.value = rowSelected ? selectedCorner : half || canUseRow ? 't' + side[1] : side;
+    }
+    const row = canUseRow && ['top', 'bottom'].includes(positionSelect.value);
+    const bottomRow = row && positionSelect.value === 'bottom';
+    const corner = scene === 'both' && !row ? positionSelect.value : undefined;
+    const shape = cameraCount ? settings.get('shape') : 'rectangle';
+    const overlayBottomRight = scene === 'both' && (template === 1 || template === 2) && corner === 'br';
+    const canResize = scene === 'both' && (!half || multiple);
+    const cameraSize = byId('broadcast-size-options');
+    cameraSize.hidden = !canResize;
+    const sizes = { small: 12, maximum: template === 0 ? 49.99 : 50 };
+    const standard = overlayBottomRight && !multiple && shape === 'rectangle' ? 26 : undefined;
+    const size = canResize ? (settings.get('cameraSize') === 'custom' ? customCameraSize : sizes[settings.get('cameraSize')] ?? standard) : undefined;
+    slides.hidden = scene === 'cameras';
+    stage.classList.toggle('broadcast-overlay-bottom-right', overlayBottomRight);
+    const sideStack = !row && scene === 'both' && template === 0 && multiple;
+    stage.classList.toggle('broadcast-side-stack', sideStack);
+    stage.classList.toggle('broadcast-camera-row', row);
+    stage.classList.toggle('broadcast-row-bottom', bottomRow);
+    stage.classList.toggle('broadcast-half-grid', scene === 'both' && half && multiple && shape !== 'rectangle');
+    const stripHeight = { small: '72px', standard: '100px', maximum: '124px' };
+    stage.style.setProperty('--camera-strip-request', settings.get('cameraSize') === 'custom'
+      ? Math.max(40, Math.min(124, (customCameraSize ?? 23) / 23 * 100)) + 'px'
+      : stripHeight[settings.get('cameraSize')]);
+    const verticalCameras = scene === 'both' && multiple && !row;
+    stage.classList.toggle('broadcast-vertical-cameras', verticalCameras);
+    stage.classList.toggle('broadcast-stage-with-slides', !slides.hidden && !overlayBottomRight && !verticalCameras && !bottomRow);
+    const capacity = sceneCapacity(scene, count, row);
+    capacityKey = JSON.stringify(capacity);
+    const { slots, columns, compactFrom } = capacity;
+    stage.classList.toggle('broadcast-overflow', Boolean(slots));
+    stage.style.setProperty('--camera-grid-columns', columns ?? 4);
+    const hiddenCount = slots && slots < count ? count - slots + 1 : 0;
+    const cameraIndex = index => index - Number(screenShare);
+    const cameraAt = index => screenShare && index === 0 ? screenShareVisual() : cameraVisual(cameraIndex(index));
+    stage.innerHTML = window.webinarLayouts.draw(id, {
+      template,
+      corner,
+      shape,
+      size,
+      slots,
+      compactFrom,
+      screenShare,
+      camera: index => hiddenCount && index === slots - 1 && !(screenShare && index === 0)
+        ? row ? cameraAt(index) + overflowBadge(hiddenCount) : overflowAvatars(cameraIndex(index), cameraCount)
+        : cameraAt(index),
+      material: `<span class="broadcast-slide-image" role="img" aria-label="Business Presentation">
+        <img src="assets/broadcast/6a54b.png" alt="" draggable="false">
+      </span><span class="broadcast-name">Вы</span>`,
+    });
+    positionOverlay();
+    positionSlides();
+    byId('broadcast-template-options').hidden = scene !== 'both';
+    byId('broadcast-shape-options').hidden = !cameraCount;
+    byId('broadcast-count-options').hidden = selected === 'material';
+    share.classList.toggle('broadcast-active', scene !== 'cameras' || screenShare);
+    share.setAttribute('aria-label', screenShare ? 'Показ экрана' : 'Показ презентации');
+  }
+
+  document.querySelector('.system').addEventListener('change', event => {
+    if (event.target.name !== 'view') return;
+    const live = event.target.value === 'broadcast';
+    const windowSize = byId('preview-window-size');
+    windowSize.querySelector('[value="narrow"]').hidden = !live;
+    if (!live && windowSize.value === 'narrow') {
+      windowSize.value = 'standard';
+      windowSize.dispatchEvent(new Event('change'));
+    }
+    card.hidden = live;
+    screen.hidden = !live;
+    controls.hidden = !live;
+    byId('card-system-footer').hidden = live;
+    if (live) render();
+    else closeSettings(false);
+  });
+
+  controls.addEventListener('submit', event => event.preventDefault());
+  controls.addEventListener('change', event => {
+    if (event.target.name === 'settingsVariant') {
+      if (!settingsPanel.hidden) {
+        window.webinarLayouts.moveEmbedded(settingsEditorContainer());
+        settingsPanel.querySelector('.broadcast-settings-content').scrollTop = 0;
+      }
+      return;
+    }
+    if (event.target === positionSelect) {
+      selectedCorner = positionSelect.value;
+    }
+    if (event.target.name === 'template') {
+      controls.elements.shape.value = templateShapes[Number(event.target.value)];
+    }
+    render();
+    if (!settingsPanel.hidden) renderSettingsLayouts();
+  });
+})();
+
+  </script>
+  <script>
+    document.querySelector('input[name="view"][value="broadcast"]').click();
+    document.querySelector('input[name="scene"][value="both"]').click();
+    document.getElementById('broadcast-settings-button').click();
+  </script>
+</body>
+</html>
+
