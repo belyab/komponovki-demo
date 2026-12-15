@@ -10,6 +10,11 @@
     { key: 'single', ids: ['host', 'side', 'material'] },
     { label: 'Несколько ведущих', key: 'multiple', ids: ['group', 'groupSide'] },
   ];
+  const startGroups = [
+    { key: 'cameras', label: 'Только ведущие', ids: ['host', 'group'] },
+    { key: 'both', label: 'Ведущие + демонстрация', ids: ['side', 'groupSide'] },
+    { key: 'material', label: 'Только демонстрация', ids: ['material'] },
+  ];
   const templates = [
     { label: 'Камера рядом с материалом', kind: 'side', shape: 'rectangle', corner: 'tr', size: 23 },
     { label: 'Прямоугольник поверх материала', kind: 'overlay', shape: 'rectangle', corner: 'br', size: 23 },
@@ -23,7 +28,7 @@
   const mockup = editor.closest('.desktop');
   const options = byId('layout-options');
   const grid = byId('layouts');
-  const selected = { single: 'host', multiple: 'group' };
+  let selectedStartGroup = 'cameras';
   let editingId;
   let menu;
   let history;
@@ -74,17 +79,18 @@
   }
 
   function renderCards(focusId, focusEdit) {
-    grid.innerHTML = groups.map(({ label, key, ids }) =>
-      '<section class="composition-group">' + (label ? '<h3>' + label + '</h3>' : '') + '<div class="composition-grid">' +
-      ids.map(id => {
+    grid.innerHTML = startGroups.map(({ key, label, ids }) => {
+      const checked = selectedStartGroup === key;
+      return '<section class="start-layout-group" data-start-group="' + key + '" data-selected="' + checked + '" aria-label="' + label + '">' +
+        '<label class="start-layout-heading"><input type="radio" name="startLayout" value="' + key + '"' + (checked ? ' checked' : '') + '><span>' + label + '</span></label>' +
+        '<div class="composition-grid">' + ids.map(id => {
         const { label: title, cameras } = scenarios[id];
-        const checked = selected[key] === id;
         return '<div class="composition-tile"><button type="button" class="layout-card" data-select="' + id +
-          '" aria-label="' + title + '" aria-pressed="' + checked + '">' + art(id, saved[id]) + '</button>' +
+          '" aria-label="Выбрать стартовый сценарий: ' + label + ' — ' + title + '" aria-pressed="' + checked + '">' + art(id, saved[id]) + '</button>' +
           (cameras ? '<button type="button" class="composition-edit" data-edit="' + id + '" aria-label="Редактировать: ' + title + '">' + icon('e660') + '</button>' : '') +
           '</div>';
-      }).join('') + '</div></section>'
-    ).join('');
+        }).join('') + '</div></section>';
+    }).join('');
     if (focusId) grid.querySelector('[' + (focusEdit ? 'data-edit' : 'data-select') + '="' + focusId + '"]')?.focus();
   }
 
@@ -221,18 +227,29 @@
     };
   }
 
+  function selectStartGroup(key) {
+    selectedStartGroup = key;
+    grid.querySelectorAll('[data-start-group]').forEach(item => {
+      const checked = item.dataset.startGroup === selectedStartGroup;
+      item.dataset.selected = checked;
+      item.querySelector('input[name="startLayout"]').checked = checked;
+      item.querySelectorAll('[data-select]').forEach(tile => tile.setAttribute('aria-pressed', checked));
+    });
+  }
+
+  grid.addEventListener('change', event => {
+    if (event.target.matches('input[name="startLayout"]')) selectStartGroup(event.target.value);
+  });
+
   grid.addEventListener('click', event => {
     const edit = event.target.closest('[data-edit]');
     if (edit) {
       openEditor(edit.dataset.edit);
       return;
     }
-    const select = event.target.closest('[data-select]');
-    if (!select) return;
-    const id = select.dataset.select;
-    const { key } = groups.find(group => group.ids.includes(id));
-    selected[key] = id;
-    renderCards(id);
+    const group = event.target.closest('[data-start-group]');
+    if (!group || event.target.closest('.start-layout-heading')) return;
+    selectStartGroup(group.dataset.startGroup);
   });
 
   editor.addEventListener('click', event => {
