@@ -5,9 +5,6 @@
   const stage = byId('broadcast-stage');
   const share = byId('broadcast-share');
   const slides = byId('broadcast-slides');
-  const settingsButton = byId('broadcast-settings-button');
-  const settingsPanel = byId('broadcast-settings');
-  const settingsLayouts = byId('broadcast-settings-layouts');
   const positionField = byId('broadcast-position-options');
   const positionSelect = controls.elements.position;
   const corners = Array.from(positionSelect.options, option => [option.value, option.text]);
@@ -28,7 +25,6 @@
   ];
   const templateShapes = ['rectangle', 'rectangle', 'circle', 'rectangle'];
   let customCameraSize;
-  let settingsInitialConfig;
 
   function sceneState() {
     const selected = controls.elements.scene.value;
@@ -38,83 +34,6 @@
       scene: selected === 'material' && screenShare ? 'both' : selected };
   }
 
-  function renderSettingsLayouts() {
-    window.webinarLayouts.endEmbedded();
-    const { scene, count } = sceneState();
-    const art = stage.querySelector('.composition-art');
-    if (!art) return;
-    const id = scene === 'material' ? 'material' : scene === 'both'
-      ? (count > 1 ? 'groupSide' : 'side') : (count > 1 ? 'group' : 'host');
-    const template = Number(controls.elements.template.value);
-    // Use the same representative previews as the webinar card, not the live participant count.
-    const slots = count > 1 ? 4 : count;
-    const config = { kind: art.dataset.kind, shape: art.dataset.shape,
-      ...(scene === 'both' && { template, corner: positionSelect.value, size: parseFloat(art.style.getPropertyValue('--camera-request')) }) };
-    settingsInitialConfig = { ...config };
-    window.webinarLayouts.beginEmbedded(settingsEditorContainer(), id, config, {
-      slots,
-      columns: scene === 'cameras' && slots > 1 ? 2 : 1,
-      sceneWidth: art.clientWidth,
-    });
-  }
-
-  function settingsEditorContainer() {
-    const inline = controls.elements.settingsVariant.value === 'inline';
-    settingsPanel.classList.toggle('broadcast-settings-inline', inline);
-    settingsLayouts.closest('.broadcast-settings-layouts').hidden = inline;
-    const preview = byId('broadcast-settings-preview');
-    preview.querySelector('.video-preview').hidden = inline;
-    return inline ? preview.querySelector('.video') : settingsLayouts;
-  }
-
-  function openSettings() {
-    settingsPanel.hidden = false;
-    settingsButton.setAttribute('aria-expanded', 'true');
-    const preview = byId('broadcast-settings-preview');
-    if (!preview.firstElementChild) preview.append(card.querySelector('.preview-panel').cloneNode(true));
-    byId('broadcast-settings-variant-options').hidden = false;
-    renderSettingsLayouts();
-    settingsPanel.querySelector('.broadcast-settings-content').scrollTop = 0;
-  }
-
-  function closeSettings(restoreFocus = true, commit = false) {
-    window.webinarLayouts.endEmbedded(commit);
-    settingsPanel.hidden = true;
-    byId('broadcast-settings-variant-options').hidden = true;
-    settingsButton.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) settingsButton.focus({ preventScroll: true });
-  }
-
-  settingsButton.addEventListener('click', () => {
-    if (settingsPanel.hidden) openSettings();
-    else closeSettings();
-  });
-  byId('broadcast-settings-apply').addEventListener('click', () => {
-    const config = window.webinarLayouts.embeddedConfig();
-    if (config) {
-      controls.elements.shape.value = config.shape;
-      if (Number.isFinite(config.template)) {
-        controls.elements.template.value = String(config.template);
-        selectedCorner = config.corner ?? 'tr';
-        if (config.size !== settingsInitialConfig?.size || config.template !== settingsInitialConfig?.template) {
-          customCameraSize = config.size;
-          const size = controls.elements.cameraSize;
-          if (!size.querySelector('[value="custom"]')) size.add(new Option('Настроенный', 'custom'));
-          size.value = 'custom';
-        }
-      }
-    }
-    closeSettings(true, true);
-    render();
-  });
-  byId('broadcast-settings-close').addEventListener('click', () => closeSettings());
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !settingsPanel.hidden) {
-      event.preventDefault();
-      if (window.webinarLayouts.dismissEmbeddedMenu()) return;
-      closeSettings();
-    }
-  });
 
   function cameraVisual(index) {
     const { name, files, sprite } = presenters[index];
@@ -358,18 +277,10 @@
     controls.hidden = !live;
     byId('card-system-footer').hidden = live;
     if (live) render();
-    else closeSettings(false);
   });
 
   controls.addEventListener('submit', event => event.preventDefault());
   controls.addEventListener('change', event => {
-    if (event.target.name === 'settingsVariant') {
-      if (!settingsPanel.hidden) {
-        window.webinarLayouts.moveEmbedded(settingsEditorContainer());
-        settingsPanel.querySelector('.broadcast-settings-content').scrollTop = 0;
-      }
-      return;
-    }
     if (event.target === positionSelect) {
       selectedCorner = positionSelect.value;
     }
@@ -377,6 +288,5 @@
       controls.elements.shape.value = templateShapes[Number(event.target.value)];
     }
     render();
-    if (!settingsPanel.hidden) renderSettingsLayouts();
   });
 })();
