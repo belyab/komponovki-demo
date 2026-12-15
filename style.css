@@ -258,7 +258,44 @@ dialog{border:0;border-radius:14px;padding:20px;box-shadow:0 12px 56px #0003;min
 .apply { border: 0; border-radius: 30px; padding: 6px 14px; background: #05121e; color: white; }
 
 /* Компоновки */
-.layout-grid { display: block; }
+.layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#layouts .start-layout-group {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#layouts .start-layout-group[data-start-group="material"] { width: calc((100% - 12px) / 2); }
+#layouts .start-layout-group[data-start-group="material"] .composition-grid { grid-template-columns: minmax(0, 1fr); }
+#layouts .layout-card[aria-pressed="true"]::after { content: none; }
+#layouts .start-layout-heading {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 24px;
+  margin: 0 0 6px;
+  color: #999999;
+  font: 400 14px/1.4 Inter, sans-serif;
+  letter-spacing: -.1974px;
+  cursor: pointer;
+}
+#layouts .start-layout-heading input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border: 1px solid #999;
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+}
+#layouts .start-layout-heading input:checked {
+  border: 0;
+  background: url(assets/f0422.svg) center / auto no-repeat;
+}
 .composition-group + .composition-group { margin-top: 16px; }
 .layouts .composition-group h3 { margin: 0 0 6px; color: #999; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -0.1974px; }
 #layout-options h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
@@ -268,6 +305,16 @@ dialog{border:0;border-radius:14px;padding:20px;box-shadow:0 12px 56px #0003;min
   --tile-inset: 8px;
   height: calc((100cqw - 2 * var(--tile-inset)) * 9 / 16 + 2 * var(--tile-inset));
   padding: calc(var(--tile-inset) - 1px);
+}
+#layouts .composition-tile .layout-card {
+  --tile-inset: 4px;
+  padding: var(--tile-inset);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 6px #0000000f;
+}
+#layouts .composition-tile .layout-card:hover {
+  box-shadow: 0 0 8px #0000001a;
 }
 .layout-card { display: block; }
 .composition-edit {
