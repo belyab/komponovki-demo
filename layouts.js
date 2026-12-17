@@ -28,7 +28,7 @@
   const mockup = editor.closest('.desktop');
   const options = byId('layout-options');
   const grid = byId('layouts');
-  let selectedStartGroup = 'cameras';
+  let selectedStartGroup = startGroups[0].key;
   let editingId;
   let menu;
   let history;
@@ -37,7 +37,6 @@
   let cameraIndex = 0;
   let skipClick = false;
   let embedded = null;
-  let sharedEditorClose;
   const embeddedSavedTemplates = new Map();
   const activeCameraCount = () => embedded?.slots ?? scenarios[editingId].cameras;
   const activeTemplateStore = () => embedded ? embeddedSavedTemplates : savedTemplates;
@@ -78,24 +77,34 @@
         '</div>' : '') + '</div></div>';
   }
 
-  function renderCards(focusId, focusEdit) {
-    grid.innerHTML = startGroups.map(({ key, label, ids }) => {
-      const checked = selectedStartGroup === key;
-      return '<section class="start-layout-group" data-start-group="' + key + '" data-selected="' + checked + '" aria-label="' + label + '">' +
-        '<label class="start-layout-heading"><input type="radio" name="startLayout" value="' + key + '"' + (checked ? ' checked' : '') + '><span>' + label + '</span></label>' +
-        '<div class="composition-grid">' + ids.map(id => {
-        const { label: title, cameras } = scenarios[id];
-        return '<div class="composition-tile"><button type="button" class="layout-card" data-select="' + id +
-          '" aria-label="Выбрать стартовый сценарий: ' + label + ' — ' + title + '" aria-pressed="' + checked + '">' + art(id, saved[id]) + '</button>' +
-          (cameras ? '<button type="button" class="composition-edit" data-edit="' + id + '" aria-label="Редактировать: ' + title + '">' + icon('e660') + '</button>' : '') +
-          '</div>';
-        }).join('') + '</div></section>';
-    }).join('');
-    if (focusId) grid.querySelector('[' + (focusEdit ? 'data-edit' : 'data-select') + '="' + focusId + '"]')?.focus();
+  function getStartLayout(cameraCount) {
+    const group = startGroups.find(({ key }) => key === selectedStartGroup);
+    const id = group.ids[cameraCount > 1 ? 1 : 0] ?? group.ids[0];
+    return { scene: group.key, ...saved[id] };
   }
 
-  function openEditor(id, onClose) {
-    sharedEditorClose = onClose;
+  grid.addEventListener('change', event => {
+    if (event.target.matches('input[name="startLayout"]')) selectedStartGroup = event.target.value;
+  });
+
+  function renderCards(focusId) {
+    grid.innerHTML = startGroups.map(({ key, label, ids }) =>
+      '<section class="layout-preview-group"><h3><label><input type="radio" name="startLayout" value="' + key +
+      '"' + (key === selectedStartGroup ? ' checked' : '') + '>' + label + '</label></h3><div class="composition-grid">' +
+      ids.map(id => {
+      const { label: title, cameras } = scenarios[id];
+      const preview = art(id, saved[id]);
+      return cameras
+        ? '<div class="composition-tile"><button type="button" class="layout-card" data-edit="' + id +
+          '" aria-label="Редактировать: ' + title + '">' + preview +
+          '<span class="composition-edit" aria-hidden="true">' + icon('e660') + '</span></button></div>'
+        : '<div class="composition-tile"><div class="layout-card">' + preview + '</div></div>';
+      }).join('') + '</div></section>'
+    ).join('');
+    if (focusId) grid.querySelector('[data-edit="' + focusId + '"]')?.focus();
+  }
+
+  function openEditor(id) {
     editingId = id;
     history = [saved[id]];
     step = 0;
@@ -112,7 +121,7 @@
     editor.style.setProperty('--editor-y', top + height / 2 + 'px');
     editor.style.setProperty('--editor-width', Math.max(0, width - 20) + 'px');
     editor.style.setProperty('--editor-height', Math.max(0, height - 20) + 'px');
-    if (editor.open && menu === 'shape') positionShapeMenu(stage.querySelector('.camera-selected'));
+    if (editor.open && menu === 'shape') positionShapeMenu();
     if (editor.open && menu === 'templates') positionTemplateMenu();
   }
 
@@ -165,7 +174,7 @@
           '<button type="button" data-shape-choice="' + value + '" aria-label="' + shapes[value] +
           '" aria-pressed="' + (config.shape === value) + '"><span class="shape-sample" aria-hidden="true"></span></button>'
         ).join('') + '</div>';
-      positionShapeMenu(camera);
+      positionShapeMenu();
     }
   }
 
@@ -194,13 +203,14 @@
     options.style.top = top - dialogBox.top + 'px';
   }
 
-  function positionShapeMenu(camera) {
+  function positionShapeMenu() {
     const dialogBox = editor.getBoundingClientRect();
-    const box = camera.getBoundingClientRect();
+    const box = stage.querySelector('[data-camera]').getBoundingClientRect();
+    const stageTop = stage.getBoundingClientRect().top - dialogBox.top;
     const width = options.offsetWidth;
     const left = Math.max(10, Math.min(box.left - dialogBox.left, editor.clientWidth - width - 10));
     options.style.left = left + 'px';
-    options.style.top = Math.max(4, box.top - dialogBox.top - options.offsetHeight - 8) + 'px';
+    options.style.top = Math.max(stageTop + 4, box.top - dialogBox.top - options.offsetHeight - 8) + 'px';
   }
 
   function chooseTemplate(index) {
@@ -213,7 +223,7 @@
       template: index,
       ...(cameraOverrides && { ...cameraOverrides, cameraOverrides }),
     };
-    const normalized = embedded && index === 3 && ['top', 'bottom'].includes(next.corner) ? { ...next, corner: 'tr' } : next;
+    const normalized = index === 3 && ['top', 'bottom'].includes(next.corner) ? { ...next, corner: 'tr' } : next;
     if (JSON.stringify(history[step]) === JSON.stringify(normalized)) renderEditor();
     else update(normalized);
   }
@@ -227,29 +237,9 @@
     };
   }
 
-  function selectStartGroup(key) {
-    selectedStartGroup = key;
-    grid.querySelectorAll('[data-start-group]').forEach(item => {
-      const checked = item.dataset.startGroup === selectedStartGroup;
-      item.dataset.selected = checked;
-      item.querySelector('input[name="startLayout"]').checked = checked;
-      item.querySelectorAll('[data-select]').forEach(tile => tile.setAttribute('aria-pressed', checked));
-    });
-  }
-
-  grid.addEventListener('change', event => {
-    if (event.target.matches('input[name="startLayout"]')) selectStartGroup(event.target.value);
-  });
-
   grid.addEventListener('click', event => {
     const edit = event.target.closest('[data-edit]');
-    if (edit) {
-      openEditor(edit.dataset.edit);
-      return;
-    }
-    const group = event.target.closest('[data-start-group]');
-    if (!group || event.target.closest('.start-layout-heading')) return;
-    selectStartGroup(group.dataset.startGroup);
+    if (edit) openEditor(edit.dataset.edit);
   });
 
   editor.addEventListener('click', event => {
@@ -318,7 +308,7 @@
   function maxCameraSize(config, bounds) {
     const count = activeCameraCount();
     if (count === 1) return 50;
-    if (embedded && ['top', 'bottom'].includes(config.corner)) return Math.min(50, 100 / count);
+    if (['top', 'bottom'].includes(config.corner)) return Math.min(50, (100 - 400 * (count - 1) / bounds.width) / count);
     const side = config.kind === 'side';
     const gap = 4 * (count - 1);
     const inset = gap + (side ? 1 : config.kind === 'overlay' ? 8 : 0);
@@ -394,15 +384,28 @@
 
     const left = Math.max(0, Math.min(bounds.width - cameraBox.width, cameraBox.left - bounds.left + dx));
     const top = Math.max(0, Math.min(bounds.height - cameraBox.height, cameraBox.top - bounds.top + dy));
-    const horizontalCenter = embedded && ['top', 'bottom'].includes(config.corner) ? event.clientX - bounds.left : left + cameraBox.width / 2;
-    const upper = top + cameraBox.height / 2 < bounds.height / 2;
-    const corner = embedded && activeCameraCount() > 1 && config.kind !== 'half' && horizontalCenter > bounds.width * .3 && horizontalCenter < bounds.width * .7
+    const canUseRow = activeCameraCount() > 1 && config.kind !== 'half' && !(config.kind === 'side' && config.size === 50);
+    const horizontalCenter = canUseRow ? event.clientX - bounds.left : left + cameraBox.width / 2;
+    const upper = (canUseRow ? event.clientY - bounds.top : top + cameraBox.height / 2) < bounds.height / 2;
+    const corner = canUseRow && horizontalCenter > bounds.width * .3 && horizontalCenter < bounds.width * .7
       ? (upper ? 'top' : 'bottom') : (upper ? 't' : 'b') + (horizontalCenter < bounds.width / 2 ? 'l' : 'r');
     gesture.next = customizeCamera(config, 'corner', corner);
     art.dataset.corner = corner;
-    art.style.setProperty('--drag-left', left + 'px');
-    art.style.setProperty('--drag-top', top + 'px');
+    const row = corner === 'top' || corner === 'bottom';
+    const wasRow = config.corner === 'top' || config.corner === 'bottom';
+    if (row) art.dataset.row = corner;
+    else delete art.dataset.row;
     art.setAttribute('data-dragging', '');
+    if (!row && wasRow) {
+      const { width, height } = art.querySelector('.camera-windows').getBoundingClientRect();
+      const columnLeft = Math.max(0, Math.min(bounds.width - width, event.clientX - bounds.left - width / 2));
+      const columnTop = Math.max(0, Math.min(bounds.height - height, event.clientY - bounds.top - height / 2));
+      art.style.setProperty('--drag-left', columnLeft + 'px');
+      art.style.setProperty('--drag-top', columnTop + 'px');
+    } else {
+      art.style.setProperty('--drag-left', left + 'px');
+      art.style.setProperty('--drag-top', top + 'px');
+    }
   });
 
   stage.addEventListener('pointerup', event => {
@@ -421,16 +424,14 @@
 
   editor.addEventListener('close', () => {
     const id = editingId;
-    const onClose = sharedEditorClose;
-    sharedEditorClose = undefined;
     gesture = null;
     skipClick = false;
-    renderCards(onClose ? undefined : id, true);
+    renderCards(id);
     document.dispatchEvent(new CustomEvent('webinar-layouts-updated', { detail: { id } }));
-    onClose?.();
   });
 
   window.webinarLayouts = Object.freeze({
+    startLayout: getStartLayout,
     beginEmbedded(container, id, config, details) {
       embedded = details;
       editingId = id;
@@ -475,7 +476,6 @@
     sharedPreview(id, visuals) {
       return { ...scenarios[id], markup: art(id, saved[id], false, visuals) };
     },
-    editShared(id, onClose) { if (scenarios[id]?.cameras) openEditor(id, onClose); },
     draw(id, { template, shape, corner, size, ...visuals }) {
       const config = scenarios[id].material && scenarios[id].cameras
         ? templateFor(id, template) : defaults(id);

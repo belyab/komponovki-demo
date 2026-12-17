@@ -604,6 +604,9 @@
 .broadcast-row-bottom .composition-art .material-slot {
   inset: 0 0 calc(var(--camera-strip-height) + 36px);
 }
+.broadcast-camera-row .composition-art[data-kind="overlay"] .material-slot {
+  inset: 0 0 31px;
+}
 .broadcast-camera-row .composition-art .camera-windows {
   position: absolute;
   inset: 0 0 auto;

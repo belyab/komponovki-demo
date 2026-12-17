@@ -71,12 +71,20 @@
   }
 
   function positionOverlay() {
-    if (stage.classList.contains('broadcast-camera-row')) return;
     const overlay = stage.querySelector('[data-kind="overlay"] .camera-windows');
     if (!overlay) return;
     const art = overlay.closest('.composition-art');
     const presentation = art.querySelector('.material-window').getBoundingClientRect();
     const area = art.querySelector('.composition-panels').getBoundingClientRect();
+    if (stage.classList.contains('broadcast-camera-row')) {
+      const height = overlay.getBoundingClientRect().height;
+      const top = stage.classList.contains('broadcast-row-bottom')
+        ? presentation.bottom - height - 4
+        : presentation.top + 4;
+      overlay.style.top = Math.max(0, Math.min(top - area.top, area.height - height)) + 'px';
+      overlay.style.bottom = 'auto';
+      return;
+    }
     const corner = art.dataset.corner;
     overlay.style.left = '';
     overlay.style.right = '';
@@ -108,14 +116,14 @@
     if (screen.hidden || slides.hidden) return;
     const presentation = stage.querySelector('.material-window').getBoundingClientRect();
     const area = stage.getBoundingClientRect();
-    const bottomRow = stage.classList.contains('broadcast-row-bottom');
+    const overlay = stage.querySelector('[data-kind="overlay"] .camera-windows');
+    const bottomRow = !overlay && stage.classList.contains('broadcast-row-bottom');
     const row = bottomRow ? stage.querySelector('.camera-windows').getBoundingClientRect() : null;
-    const topRow = stage.classList.contains('broadcast-camera-row') && !bottomRow;
+    const topRow = !overlay && stage.classList.contains('broadcast-camera-row') && !bottomRow;
     slides.style.bottom = row ? area.bottom - row.top + 6 + 'px'
       : topRow ? area.bottom - presentation.bottom - slides.offsetHeight - 4 + 'px' : '';
-    const overlay = stage.querySelector('[data-kind="overlay"] .camera-windows');
     const camera = overlay?.getBoundingClientRect();
-    const overlayOnRight = camera && overlay.closest('.composition-art').dataset.corner.endsWith('r');
+    const overlayOnRight = camera && !stage.classList.contains('broadcast-camera-row') && overlay.closest('.composition-art').dataset.corner.endsWith('r');
     const cameraAtBottom = camera && camera.bottom > area.bottom - slides.offsetHeight - 6;
     if (overlayOnRight && cameraAtBottom) {
       slides.style.left = presentation.left - area.left + 'px';
@@ -263,6 +271,24 @@
     share.setAttribute('aria-label', screenShare ? 'Показ экрана' : 'Показ презентации');
   }
 
+  function applyStartLayout() {
+    const fields = controls.elements;
+    const config = window.webinarLayouts.startLayout(Number(fields.count.value));
+    fields.scene.value = config.scene;
+    fields.screenShare.checked = false;
+    if (config.scene === 'material') return;
+
+    fields.shape.value = config.shape;
+    if (config.scene !== 'both') return;
+
+    fields.template.value = String(config.template);
+    selectedCorner = config.corner;
+    customCameraSize = config.size;
+    const size = fields.cameraSize;
+    if (!size.querySelector('[value="custom"]')) size.add(new Option('Из компоновки', 'custom'));
+    size.value = 'custom';
+  }
+
   document.querySelector('.system').addEventListener('change', event => {
     if (event.target.name !== 'view') return;
     const live = event.target.value === 'broadcast';
@@ -276,7 +302,10 @@
     screen.hidden = !live;
     controls.hidden = !live;
     byId('card-system-footer').hidden = live;
-    if (live) render();
+    if (live) {
+      applyStartLayout();
+      render();
+    }
   });
 
   controls.addEventListener('submit', event => event.preventDefault());

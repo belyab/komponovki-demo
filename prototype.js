@@ -149,7 +149,7 @@ function renderPlanLayoutMenu() {
   const groups = window.webinarLayouts.sharedGroups().filter(group => presenterCount === 0 ||
     (presenterCount > 1 ? group.ids.some(layout => layout.cameras > 1) : group.ids.every(layout => layout.cameras <= 1)));
   planMenu.innerHTML = `<div class="plan-menu-heading"><div><h2>Шаблоны компоновок</h2><p>Заранее настройте расположение ведущих и материалов</p></div><button type="button" data-close-plan-menu aria-label="Закрыть"><img src="assets/plan/676e4.svg" alt=""></button></div>
-    <div class="plan-menu-tiles">${groups.map(group => `<section class="composition-group">${groups.length > 1 && group.label ? `<h3>${group.label}</h3>` : ''}<div class="composition-grid">${group.ids.map(layout => `<div class="composition-tile"><button type="button" class="layout-card" data-plan-choose="${layout.id}" aria-label="${layout.label}" aria-pressed="${row.layout === layout.id}">${layout.markup}</button>${layout.cameras ? `<button type="button" class="composition-edit" data-plan-edit="${layout.id}" aria-label="Редактировать: ${layout.label}">${icon('e660')}</button>` : ''}</div>`).join('')}</div></section>`).join('')}</div>`;
+    <div class="plan-menu-tiles">${groups.map(group => `<section class="composition-group">${groups.length > 1 && group.label ? `<h3>${group.label}</h3>` : ''}<div class="composition-grid">${group.ids.map(layout => `<div class="composition-tile"><button type="button" class="layout-card" data-plan-choose="${layout.id}" aria-label="${layout.label}" aria-pressed="${row.layout === layout.id}">${layout.markup}</button></div>`).join('')}</div></section>`).join('')}</div>`;
   planMenu.hidden = false;
   positionPlanLayoutMenu();
 }
@@ -195,14 +195,6 @@ byId('plan-list').addEventListener('click', event => {
 
 planMenu.addEventListener('click', event => {
   if (event.target.closest('[data-close-plan-menu]')) { closePlanLayoutMenu(); return; }
-  const edit = event.target.closest('[data-plan-edit]');
-  if (edit) {
-    const id = edit.dataset.planEdit;
-    window.webinarLayouts.editShared(id, () => {
-      if (planMenuRow !== null) planMenu.querySelector(`[data-plan-edit="${id}"]`)?.focus({ preventScroll: true });
-    });
-    return;
-  }
   const choice = event.target.closest('[data-plan-choose]');
   if (choice && planMenuRow !== null) {
     planRows[planMenuRow].layout = choice.dataset.planChoose;
